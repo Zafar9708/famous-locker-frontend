@@ -7,10 +7,11 @@ import './contact-desk.css';
 const marks = { Bad: '😞', Average: '😐', Good: '🙂', Excellent: '😄' };
 
 async function deliverContact(api, payload) {
-  if (!api) return { delivered: false };
+  if (!api) return { delivered: false, pending: true };
   try {
-    await api('/web/contact', { method: 'POST', body: payload });
-    return { delivered: true };
+    const body = await api('/web/contact', { method: 'POST', body: payload });
+    const pending = body?.pending === true || body?.data?.pending === true;
+    return { delivered: !pending, pending };
   } catch (error) {
     if (error.status && error.status < 500 && error.status !== 404) throw error;
     return { delivered: false, pending: true };
@@ -68,7 +69,17 @@ export function PublicContact({ api, onClose, settings, initialTab = 'message' }
   const [error, setError] = React.useState('');
   const [reply, setReply] = React.useState(null);
   const [pending, setPending] = React.useState(false);
-  const desk = supportDesk({ settings: settings || {} }, null);
+  const [remoteSettings, setRemoteSettings] = React.useState(settings || {});
+  React.useEffect(() => {
+    if (!api) return undefined;
+    let active = true;
+    api('/web/support-desk').then(body => {
+      const data = body?.data || body;
+      if (active && data?.settings) setRemoteSettings(current => ({ ...current, ...data.settings }));
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [api]);
+  const desk = supportDesk({ settings: remoteSettings }, null);
   async function submit(e) {
     e.preventDefault();
     const formElement = e.currentTarget;

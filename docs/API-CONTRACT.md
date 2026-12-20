@@ -8,7 +8,12 @@ Base `/api/v1`. This is a proposed interface, not an implemented server. HTTPS, 
 | GET | /web/workspace | actor, csrfToken, scope, portalAccounts, preferences |
 | POST | /web/session/logout | CSRF header; invalidate session |
 | POST | /web/recovery/request | mobile, role; generic response regardless of account existence |
-| POST | /web/commands | name, payload, idempotencyKey; CSRF header; authoritative validation and commit or reject |
+| POST | /web/commands | name, payload, idempotencyKey; CSRF header; authoritative validation and commit or reject. Includes `feedback.create` (`message`, `rating` of Bad/Average/Good/Excellent, optional `suggestion`) and `support.secondary` (`secondarySupportPhone`, admin only). |
+| GET | /web/support-desk | Public. Secondary helpline when an admin has saved one. |
+| POST | /web/contact | Public. `name`, `email`, optional `phone`, `purpose`, `message`. Saves the inquiry and sends a purpose-based auto-reply when SMTP is configured. |
+| GET | /web/feedback | Admin session. Service feedback rows. |
+| GET | /portal/feedback | Signed-in account. Own service feedback. |
+| POST | /portal/feedback | Signed-in account. `message`, `rating`, optional `suggestion`, `requestKey`. |
 
 Scope must return arrays customers, loans, products, children, staff, codes, payments, tickets, notifications, movements and numeric wallet; optional arrays expenses, audit, deviceReviews, reviewRequests. Do not return password hashes, provider credentials, or unrelated tenant records. Loans must have explicit identifiers, totals, paid, and schedule rows; money must be reconciled server-side.
 

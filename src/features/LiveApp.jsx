@@ -432,11 +432,17 @@ export default function LiveApp({ base, router }) {
           actor={workspace.actor}
           s={workspace.scope}
           data={{
-            accounts: workspace.portalAccounts || [],
+            accounts: workspace.supportAccounts?.length
+              ? workspace.supportAccounts
+              : (workspace.portalAccounts || []),
             settings: {
+              platform: {
+                secondarySupportPhone: workspace.secondarySupportPhone || workspace.preferences?.platform?.secondarySupportPhone || ''
+              },
               [workspace.actor.id]:
                 workspace.preferences || {}
-            }
+            },
+            supportDesk: workspace.scope?.supportDesk
           }}
           execute={execute}
           logout={logout}
