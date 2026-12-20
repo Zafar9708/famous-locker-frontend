@@ -143,7 +143,7 @@ export default function LoginScreen({
           </div>
 
           <small>
-            Role-based access Â· Protected account sign-in
+            Role-based access · Protected account sign-in
           </small>
         </aside>
 
@@ -203,7 +203,7 @@ export default function LoginScreen({
                 className="fc-auth-status"
                 role="status"
               >
-                Checking sessionâ€¦
+                Checking session…
               </p>
             ) : (
               <form
@@ -393,7 +393,7 @@ export default function LoginScreen({
                   disabled={busy || !api}
                 >
                   {busy
-                    ? 'Connectingâ€¦'
+                    ? 'Connecting…'
                     : recoveryComplete
                     ? activation
                       ? 'Activate account'
@@ -472,7 +472,7 @@ export default function LoginScreen({
             <footer className="fc-auth-footer">
               <Icon name="lock" size={15} />
 
-              Secure workspace Â· Famous Communication
+              Secure workspace · Famous Communication
             </footer>
           </div>
         </section>

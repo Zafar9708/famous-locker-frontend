@@ -17,7 +17,7 @@
       #eee5ff,
       transparent 65%
     ),
-    #e4ebfc;
+    #F3F0FF;
 
   color: #19142d;
   line-height: 1.5;
@@ -499,8 +499,7 @@
 }
 
 .fc-auth-submit:not(:disabled):hover {
-  filter: brightness(1.06);
-
+  background: linear-gradient(110deg, #6840ea, #4c1db5);
   box-shadow: 0 9px 22px #5720d035;
 }
 

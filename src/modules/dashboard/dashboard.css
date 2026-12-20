@@ -146,7 +146,25 @@
 }
 
 .admin-dashboard .ad-btn:hover:not(:disabled) {
-  filter: brightness(0.94);
+  background: #6840ea;
+  border-color: #6840ea;
+}
+
+.admin-dashboard .ad-outline:hover:not(:disabled) {
+  background: #f3f0ff;
+  border-color: #d4c6fb;
+  color: #4318a8;
+}
+
+.admin-dashboard .ad-white:hover:not(:disabled) {
+  background: #f8f7fc;
+  color: #5720d0;
+}
+
+.admin-dashboard .ad-ghost:hover:not(:disabled) {
+  background: #ffffff2b;
+  border-color: #ffffff80;
+  color: #fff;
 }
 
 .admin-dashboard .ad-btn:disabled {

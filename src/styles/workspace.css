@@ -913,3 +913,47 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Shell harmony and small-screen workspace */
+.fc-shell{
+  --shell-border:#E6E0F4;
+  --shell-muted:#5C6578;
+  --shell-hover:#EEF0FF;
+  background:#F3F0FF;
+  color:#1C2433;
+}
+.fc-shell-header{
+  background:linear-gradient(100deg,#6E35F2 0%,#5720D0 72%,#4318A8 100%);
+  box-shadow:0 8px 22px #29156a24;
+}
+.fc-header-action,.fc-header-profile,.fc-drawer-close,.fc-nav-link,.fc-mobile-nav button{
+  transition:background .16s ease,color .16s ease,transform .16s ease;
+}
+.fc-header-action:focus-visible,.fc-header-profile:focus-visible,.fc-nav-link:focus-visible,.fc-drawer-close:focus-visible{
+  outline:2px solid #D9C8FF;
+  outline-offset:2px;
+}
+.fc-nav-link:hover:not(.is-active){background:#EEF0FF;color:#3D2A86}
+.fc-sign-out{color:#9F1239}
+.fc-sign-out:hover{background:#FFF1F2;color:#9F1239}
+.fc-mobile-drawer{border-radius:0 18px 18px 0}
+.fc-mobile-drawer[open]{animation:fc-drawer .2s ease}
+.fc-shell .whitepanel,.fc-shell .pagehead,.fc-shell .tablewrap{background:#fff}
+.fc-shell .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr))}
+@keyframes fc-drawer{from{transform:translateX(-16px);opacity:.72}to{transform:none;opacity:1}}
+@media(max-width:1023px){
+  .fc-shell-main{padding-left:12px;padding-right:12px}
+}
+@media(max-width:600px){
+  .fc-shell .pagehead > div:last-child{width:100%}
+  .fc-shell .pagehead .btn{flex:1 1 auto}
+}
+@media(max-width:380px){
+  .fc-shell-header{padding-left:8px;padding-right:8px}
+  .fc-shell-brand strong{font-size:13px}
+  .fc-mobile-nav button{font-size:10px;min-height:48px}
+  .fc-shell .stats,.fc-shell .shortcuts{grid-template-columns:minmax(0,1fr)}
+}
+[data-theme=dark] .fc-shell{background:#1D1731;color:#F1EBFF;--shell-hover:#352750;--shell-muted:#C1B5D9;--shell-border:#473B60}
+[data-theme=dark] .fc-sign-out,[data-theme=dark] .fc-sign-out:hover{color:#FECDD3;background:#3A2430}
+[data-theme=dark] .fc-nav-link:hover:not(.is-active){background:#352750;color:#F1EBFF}
