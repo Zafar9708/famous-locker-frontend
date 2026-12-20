@@ -1,6 +1,6 @@
 import {changeMaster} from '../features/catalogue.js';
 import {validateReview} from '../features/reviewRequests.js';
-import {addPartner,addStaff,saveProduct,adjustStock,saveCustomer,createCustomerAccess,transferCodes,addTicket,updatePartner,setStaffPermissions,scope,businessOwner,uid,canPage} from './workspace.js';
+import {addPartner,addStaff,saveProduct,adjustStock,saveCustomer,createCustomerAccess,transferCodes,addTicket,addFeedback,setSecondarySupportPhone,updatePartner,setStaffPermissions,scope,businessOwner,uid,canPage} from './workspace.js';
 import {createLoan,payLoan} from '../features/loanBook.js';
 function mutate(d,a,name,p){switch(name){
 case 'catalogue.save':return changeMaster(d,a,p);
@@ -16,6 +16,8 @@ case 'loan.create':return createLoan(d,a,p);
 case 'loan.payment':return payLoan(d,a,p);
 case 'code.transfer':return transferCodes(d,a,p.to,p.ids);
 case 'support.create':return addTicket(d,a,p);
+case 'feedback.create':return addFeedback(d,a,p);
+case 'support.secondary':return setSecondarySupportPhone(d,a,p.secondarySupportPhone);
 case 'notification.read':if(!scope(d,a).notifications.some(n=>n.id===p.id))throw Error('Notification unavailable');return {...d,notifications:d.notifications.map(n=>n.id===p.id&&n.owner===businessOwner(a)?{...n,read:true}:n)};
 case 'profile.preferences':if(!['English','Hindi'].includes(p.language)||!['Enabled','Disabled'].includes(p.notifications))throw Error('Invalid preferences');return {...d,settings:{...d.settings,[a.id]:{...d.settings[a.id],...p}}};
 case 'business.settings': {

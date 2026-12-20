@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Icon } from '../components/Icon.jsx';
+import { PublicContact } from './ContactDesk.jsx';
 import './login-screen.css';
 
 function PasswordField({
@@ -71,6 +72,7 @@ export default function LoginScreen({
   onCode
 }) {
   const [role, setRole] = React.useState('');
+  const [contact, setContact] = React.useState(false);
 
   const title = recoveryComplete
     ? activation
@@ -473,10 +475,12 @@ export default function LoginScreen({
               <Icon name="lock" size={15} />
 
               Secure workspace · Famous Communication
+              <button type="button" className="fc-auth-contact" onClick={() => setContact(true)}>Contact us</button>
             </footer>
           </div>
         </section>
       </div>
+      {contact && <PublicContact api={api} onClose={() => setContact(false)}/>}
     </main>
   );
 }
