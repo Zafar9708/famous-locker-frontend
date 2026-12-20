@@ -1,0 +1,5 @@
+# Stage 07 — previously collected loan settlement update
+
+Existing discount-settlement service now accepts reconciled historical receipts. Only untouched installments may have unpaid interest waived; principal and previously paid installments remain unchanged. The final collection allocation records the waiver separately and historical running balances are checked against the original total. The ledger presents a distinct waiver line. Existing approval, evidence, transaction, configuration and dispute checks are retained. No change to Android or Stage 08.
+
+This is a limited source update, not final Stage 07 acceptance. Multi-product sale, finalized cancellation, product returns, restoration, refund, reversal, GST credit notes and additional staff financial execution remain unresolved. No real money movement tested. Backend runtime requires a dedicated isolated replica set; frontend build requires Vite. Offline bundle unchanged. Three changed operation fingerprints were refreshed; wiring assertions retained.

@@ -1,0 +1,248 @@
+
+> famous-communication-frontend@1.2.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: catalogue create edit archive restore and ownership
+ok 1 - catalogue create edit archive restore and ownership
+  ---
+  duration_ms: 5.60407
+  type: 'test'
+  ...
+# Subtest: catalogue restricted roles denied
+ok 2 - catalogue restricted roles denied
+  ---
+  duration_ms: 1.026095
+  type: 'test'
+  ...
+# Subtest: XLSX is ZIP and formula-like strings remain inline text
+ok 3 - XLSX is ZIP and formula-like strings remain inline text
+  ---
+  duration_ms: 1.274731
+  type: 'test'
+  ...
+# Subtest: wallet draft cancellation preserves balance and rejects other owner
+ok 4 - wallet draft cancellation preserves balance and rejects other owner
+  ---
+  duration_ms: 0.998542
+  type: 'test'
+  ...
+# Subtest: invalid master operations fail closed
+ok 5 - invalid master operations fail closed
+  ---
+  duration_ms: 0.394497
+  type: 'test'
+  ...
+# Subtest: admin request preserves credentials and encodes scope/date filters
+ok 6 - admin request preserves credentials and encodes scope/date filters
+  ---
+  duration_ms: 1.005823
+  type: 'test'
+  ...
+# Subtest: admin mutation carries CSRF and JSON body
+ok 7 - admin mutation carries CSRF and JSON body
+  ---
+  duration_ms: 0.323891
+  type: 'test'
+  ...
+# Subtest: zero interest exact paise sum
+ok 8 - zero interest exact paise sum
+  ---
+  duration_ms: 0.950681
+  type: 'test'
+  ...
+# Subtest: flat annual interest
+ok 9 - flat annual interest
+  ---
+  duration_ms: 0.180874
+  type: 'test'
+  ...
+# Subtest: reducing interest below flat
+ok 10 - reducing interest below flat
+  ---
+  duration_ms: 0.881826
+  type: 'test'
+  ...
+# Subtest: invalid terms rejected
+ok 11 - invalid terms rejected
+  ---
+  duration_ms: 0.300445
+  type: 'test'
+  ...
+# Subtest: production API refuses insecure remote origin
+ok 12 - production API refuses insecure remote origin
+  ---
+  duration_ms: 0.238852
+  type: 'test'
+  ...
+# Subtest: API errors fail closed
+ok 13 - API errors fail closed
+  ---
+  duration_ms: 0.638668
+  type: 'test'
+  ...
+# Subtest: API uses credentialed request
+ok 14 - API uses credentialed request
+  ---
+  duration_ms: 0.918712
+  type: 'test'
+  ...
+# Subtest: separate second loan and partial payment scoped to correct customer
+ok 15 - separate second loan and partial payment scoped to correct customer
+  ---
+  duration_ms: 7.032394
+  type: 'test'
+  ...
+# Subtest: monthly date clamps month end
+ok 16 - monthly date clamps month end
+  ---
+  duration_ms: 0.417172
+  type: 'test'
+  ...
+# Subtest: staff module restrictions remain scoped
+ok 17 - staff module restrictions remain scoped
+  ---
+  duration_ms: 2.201996
+  type: 'test'
+  ...
+# Subtest: expense audit scoped and duplicate reference rejected
+ok 18 - expense audit scoped and duplicate reference rejected
+  ---
+  duration_ms: 1.91399
+  type: 'test'
+  ...
+# Subtest: review request does not change device state and foreign customer rejected
+ok 19 - review request does not change device state and foreign customer rejected
+  ---
+  duration_ms: 0.832852
+  type: 'test'
+  ...
+# Subtest: business settings restrict access and mask bank account
+ok 20 - business settings restrict access and mask bank account
+  ---
+  duration_ms: 0.49496
+  type: 'test'
+  ...
+# Subtest: CSRF header and non-success status are exposed
+ok 21 - CSRF header and non-success status are exposed
+  ---
+  duration_ms: 0.20459
+  type: 'test'
+  ...
+# Subtest: wallet review does not change balance and is owner scoped
+ok 22 - wallet review does not change balance and is owner scoped
+  ---
+  duration_ms: 1.056391
+  type: 'test'
+  ...
+# Subtest: loan lifecycle review cannot target foreign loan or mutate terms
+ok 23 - loan lifecycle review cannot target foreign loan or mutate terms
+  ---
+  duration_ms: 0.873784
+  type: 'test'
+  ...
+# Subtest: fixture records unique and consistent
+ok 24 - fixture records unique and consistent
+  ---
+  duration_ms: 2.652439
+  type: 'test'
+  ...
+# Subtest: each business sees only its own customers and products
+ok 25 - each business sees only its own customers and products
+  ---
+  duration_ms: 2.423772
+  type: 'test'
+  ...
+# Subtest: admin cannot see indirectly appointed accounts
+ok 26 - admin cannot see indirectly appointed accounts
+  ---
+  duration_ms: 1.103883
+  type: 'test'
+  ...
+# Subtest: role-specific creation permissions
+ok 27 - role-specific creation permissions
+  ---
+  duration_ms: 2.265162
+  type: 'test'
+  ...
+# Subtest: new partner visible to creator only and login works
+ok 28 - new partner visible to creator only and login works
+  ---
+  duration_ms: 0.940865
+  type: 'test'
+  ...
+# Subtest: partner editing rejects foreign account and keeps parent/role
+ok 29 - partner editing rejects foreign account and keeps parent/role
+  ---
+  duration_ms: 0.566027
+  type: 'test'
+  ...
+# Subtest: staff scope is assigned records only; role pages restricted
+ok 30 - staff scope is assigned records only; role pages restricted
+  ---
+  duration_ms: 0.468741
+  type: 'test'
+  ...
+# Subtest: customer portal only sees own linked record and purchased product
+ok 31 - customer portal only sees own linked record and purchased product
+  ---
+  duration_ms: 0.474268
+  type: 'test'
+  ...
+# Subtest: route guards restrict network role and retail/customer pages
+ok 32 - route guards restrict network role and retail/customer pages
+  ---
+  duration_ms: 0.584255
+  type: 'test'
+  ...
+# Subtest: product creation, edit, owner isolation and duplicate SKU
+ok 33 - product creation, edit, owner isolation and duplicate SKU
+  ---
+  duration_ms: 1.263715
+  type: 'test'
+  ...
+# Subtest: stock in/out changes stock and creates own movement; negative prevented
+ok 34 - stock in/out changes stock and creates own movement; negative prevented
+  ---
+  duration_ms: 1.132877
+  type: 'test'
+  ...
+# Subtest: customer creation and edit with direct ownership
+ok 35 - customer creation and edit with direct ownership
+  ---
+  duration_ms: 1.179817
+  type: 'test'
+  ...
+# Subtest: customer login access links correct customer and blocks duplicate/foreign access
+ok 36 - customer login access links correct customer and blocks duplicate/foreign access
+  ---
+  duration_ms: 0.892412
+  type: 'test'
+  ...
+# Subtest: sale and collection local financial consistency
+ok 37 - sale and collection local financial consistency
+  ---
+  duration_ms: 1.790763
+  type: 'test'
+  ...
+# Subtest: FES transfer only to direct partner, only available own keys
+ok 38 - FES transfer only to direct partner, only available own keys
+  ---
+  duration_ms: 1.26055
+  type: 'test'
+  ...
+# Subtest: support ticket scoped to customer
+ok 39 - support ticket scoped to customer
+  ---
+  duration_ms: 0.526638
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.983261

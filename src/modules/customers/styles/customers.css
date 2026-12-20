@@ -1,0 +1,53 @@
+.cst-page{display:grid;gap:16px;min-width:0}
+.cst-page .pagehead{margin:0}
+.cst-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cst-filters button,.cst-actions button,.cst-dialog button,.cst-link{font:inherit;font-size:13px;font-weight:650;min-height:40px;border:1px solid #d9c9ff;border-radius:9px;padding:8px 12px;background:#fff;color:#5921c9;cursor:pointer}
+.cst-filters button[aria-pressed=true]{background:#7137eb;color:white;border-color:#7137eb}
+.cst-filters input{border:1px solid #d9c9ff;border-radius:9px;background:#fff;color:#25164c;min-height:40px;padding:8px 12px;font:inherit;max-width:100%}
+.cst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:14px}
+.cst-card{min-width:0;background:#fff;border:1px solid #e6dff6;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #3a21740a;color:#25164c}
+.cst-card-top{display:flex;align-items:center;gap:12px;padding:16px;background:linear-gradient(120deg,#7538ed,#5821c9);color:#fff;flex-wrap:wrap}
+.cst-avatar{display:inline-grid;place-items:center;width:64px;height:64px;flex:0 0 64px;border-radius:50%;overflow:hidden;background:#eee7ff;color:#5921c9;font-weight:700;font-size:22px;vertical-align:middle}
+.cst-avatar img,.portrait .cst-avatar img,.form-photo .cst-avatar img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:50%;margin:0}
+.cst-identity{flex:1;min-width:100px;overflow-wrap:anywhere}.cst-identity h3{margin:0;font-size:18px;line-height:1.3;color:inherit}.cst-identity span{font-size:13px;color:#f4efff}
+.cst-status{font-size:12px;font-weight:700;padding:5px 9px;border-radius:99px;background:#eee7ff;color:#5921c9;white-space:nowrap}
+.cst-active{background:#d9fbe5;color:#14653a}.cst-pending{background:#fff0cc;color:#844d00}.cst-locked{background:#ffe3e3;color:#a31528}.cst-removed,.cst-unknown,.cst-not-registered{background:#f1edf9;color:#57476d}
+.cst-body{padding:15px;display:grid;gap:12px}.cst-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#675b7f}
+.cst-verified{color:#166534}.cst-unverified{color:#94550a}.cst-body dl{display:grid;gap:8px;margin:0}.cst-body dl div{display:grid;grid-template-columns:minmax(85px,1fr) minmax(0,2fr);gap:8px;font-size:13px}.cst-body dt{color:#675b7f}.cst-body dd{font-weight:600;margin:0;overflow-wrap:anywhere}
+.cst-note{margin:0;font-size:12px;color:#675b7f}.cst-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px solid #eee7f6;padding-top:12px}.cst-actions button{display:flex;justify-content:center;align-items:center;gap:5px;padding:8px 5px;line-height:1.25}.cst-actions svg{width:16px;height:16px;flex-shrink:0}.cst-whatsapp{background:#e2f7ea!important;color:#17603c!important;border-color:#a9e5c0!important}.cst-link{display:inline-flex;align-items:center;text-decoration:none}
+.cst-dialog{color:#25164c;border:1px solid #e6dff6;border-radius:14px;padding:24px;max-width:min(420px,calc(100% - 24px));background:#fff;margin:auto}.cst-dialog::backdrop{background:#21133888}.cst-dialog h3{margin:0 0 12px}.cst-dialog p{margin:12px 0}.cst-dialog button{margin-top:10px}
+.cst-card button:focus-visible,.cst-filters button:focus-visible,.cst-link:focus-visible{outline:2px solid #7137eb;outline-offset:3px}
+.portrait .cst-avatar,.form-photo .cst-avatar{width:100px;height:100px;flex-basis:100px}
+[data-theme=dark] .cst-card,[data-theme=dark] .cst-dialog{background:#241d38;color:#f5efff;border-color:#4d3e68}[data-theme=dark] .cst-meta,[data-theme=dark] .cst-note,[data-theme=dark] .cst-body dt{color:#d2c5ed}[data-theme=dark] .cst-unverified{color:#fbd18b}[data-theme=dark] .cst-verified{color:#a7efbd}
+@media(max-width:480px){.cst-card-top,.cst-body{padding:12px}.cst-actions{grid-template-columns:1fr 1fr}.cst-actions button:last-child{grid-column:1/-1}.cst-avatar{width:52px;height:52px;flex-basis:52px}.cst-status{white-space:normal}.cst-identity h3{font-size:16px}}
+.cst-records .form{display:flex;align-items:end;flex-wrap:wrap;gap:10px;max-width:none;box-shadow:none;padding:12px 0}.cst-records .form>label{flex:1 1 200px;min-width:0}.cst-records .form>button{width:auto}.cst-records .nw-pagination{margin:12px 0}.cst-records .btn{margin:3px 2px}
+/* Original purple customer card photo styling */
+
+.cardactions .cst-avatar {
+    align-self: center;
+    width: 85px;
+    height: 85px;
+    flex: 0 0 85px;
+    margin-bottom: 4px;
+}
+
+.cardactions .cst-avatar img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+}
+
+.customer-card .status.not-registered {
+    background: #e9e2f7;
+    color: #594777;
+}
+
+@media (max-width: 480px) {
+    .cardactions .cst-avatar {
+        width: 72px;
+        height: 72px;
+        flex-basis: 72px;
+    }
+}
+

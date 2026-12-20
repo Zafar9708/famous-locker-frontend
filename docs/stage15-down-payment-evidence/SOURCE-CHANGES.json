@@ -1,0 +1,14 @@
+{
+  "base": "Famous-Communication-Frontend-Stage15-Cancellation-Update.zip",
+  "added": [
+    "Famous-Communication-Frontend/docs/stage15-down-payment-evidence/README.md",
+    "Famous-Communication-Frontend/docs/stage15-down-payment-evidence/frontend-build.exit",
+    "Famous-Communication-Frontend/docs/stage15-down-payment-evidence/frontend-build.log",
+    "Famous-Communication-Frontend/docs/stage15-down-payment-evidence/frontend-test.exit",
+    "Famous-Communication-Frontend/docs/stage15-down-payment-evidence/frontend-test.log"
+  ],
+  "modified": [
+    "Famous-Communication-Frontend/src/features/LiveEmi.jsx"
+  ],
+  "deleted": []
+}

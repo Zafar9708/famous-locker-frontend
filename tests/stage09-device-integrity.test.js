@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {deviceIntegrityRows} from '../src/features/device-integrity-view.js';
+import {readFileSync} from 'node:fs';
+test('missing or malformed lifecycle response never claims verification',()=>{assert.deepEqual(deviceIntegrityRows(undefined),[['Local record reconciliation','Not verified'],['Local stock state','Unknown'],['Reconciled FES state','Not verified']]);assert.equal(deviceIntegrityRows({recordsConsistent:'true',fes:'consumed'})[0][1],'Not verified');});
+test('local FES and inventory reconciliation render server findings',()=>{assert.deepEqual(deviceIntegrityRows({recordsConsistent:false,stockState:'returned',fes:'inconsistent'}).map(x=>x[1]),['Review required','returned','Review required']);assert.equal(deviceIntegrityRows({recordsConsistent:true,stockState:'sold',fes:'reserved'})[2][1],'Reserved (local)');});
+test('existing detail panel consumes server integrity rather than adding provider actions',()=>{const source=readFileSync(new URL('../src/features/CustomerDeviceRecords.jsx',import.meta.url),'utf8');assert.match(source,/deviceIntegrityRows\(detail\.readiness\.integrity\)/);assert.match(source,/Local checks satisfied \(not enrolled\)/);});

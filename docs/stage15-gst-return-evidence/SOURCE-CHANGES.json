@@ -1,0 +1,14 @@
+{
+  "base": "Famous-Communication-Frontend-Stage15-Collected-EMI-Return-Update.zip",
+  "added": [
+    "Famous-Communication-Frontend/docs/stage15-gst-return-evidence/README.md",
+    "Famous-Communication-Frontend/docs/stage15-gst-return-evidence/build.log",
+    "Famous-Communication-Frontend/docs/stage15-gst-return-evidence/frontend.log",
+    "Famous-Communication-Frontend/docs/stage15-gst-return-evidence/jsx.log",
+    "Famous-Communication-Frontend/docs/stage15-gst-return-evidence/tsc.log"
+  ],
+  "modified": [
+    "Famous-Communication-Frontend/src/features/LiveEmi.jsx"
+  ],
+  "deleted": []
+}

@@ -1,0 +1,77 @@
+import React from 'react';
+import {Heading,Empty} from '../../../components/UI.jsx';
+import CustomerAvatar from '../components/CustomerAvatar.jsx';
+import {activeProducts,standardCategories,unique,identifierHelp} from './registration-catalog.js';
+import './registration.css';
+
+const DOC_LIMIT=2*1024*1024;
+const photoTypes=['image/jpeg','image/png','image/webp'];
+const docTypes=['application/pdf','image/jpeg','image/png'];
+const readFile=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(Error('Could not read file'));r.readAsDataURL(file);});
+function Input({label,optional=false,...props}){return <label className="cr-field"><span>{label}{optional&&<small>Optional</small>}</span><input {...props}/></label>;}
+function Section({title,children}){return <section className="cr-section"><h3>{title}</h3>{children}</section>;}
+export default function CustomerRegistrationForm({ctx,editing=false}){
+ const c=editing?ctx.s.customers.find(x=>x.id===ctx.selected):null;
+ const products=activeProducts(ctx.s.products||[]);
+ const initial=products.find(p=>String(p.id)===String(c?.interestedProductId||''));
+ const [category,setCategory]=React.useState(initial?.category||''),[brand,setBrand]=React.useState(initial?.brand||''),[productId,setProduct]=React.useState(initial?.id||'');
+ const [avatar,setAvatar]=React.useState(c?.avatar||''),[newPhoto,setNewPhoto]=React.useState(false),[documents,setDocuments]=React.useState([]),[error,setError]=React.useState(''),[saving,setSaving]=React.useState(false),[reading,setReading]=React.useState(false),[camera,setCamera]=React.useState(false);
+ const stream=React.useRef(null),video=React.useRef(null),generation=React.useRef(0),pending=React.useRef(false);
+ function closeCamera(){generation.current++;stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;setCamera(false);}
+ React.useEffect(()=>()=>{generation.current++;stream.current?.getTracks().forEach(t=>t.stop());},[]);
+ async function startCamera(){
+  setError('');const token=++generation.current;
+  try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera is unavailable. Use Upload photo.');
+   const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+   if(token!==generation.current){s.getTracks().forEach(t=>t.stop());return;}
+   stream.current?.getTracks().forEach(t=>t.stop());stream.current=s;setCamera(true);
+  }catch(e){if(token===generation.current)setError('Camera unavailable or permission denied. Use Upload photo.');}
+ }
+ React.useEffect(()=>{if(camera&&video.current&&stream.current){video.current.srcObject=stream.current;video.current.play().catch(()=>{});}},[camera]);
+ function capture(){
+  const v=video.current;if(!v?.videoWidth){setError('Camera is still loading.');return;}
+  const canvas=document.createElement('canvas'),scale=Math.min(1,640/v.videoWidth,640/v.videoHeight);canvas.width=Math.round(v.videoWidth*scale);canvas.height=Math.round(v.videoHeight*scale);canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);const image=canvas.toDataURL('image/jpeg',.82);
+  if(image.length>666650){setError('Captured photo is too large.');return;}setAvatar(image);setNewPhoto(true);setError('');closeCamera();
+ }
+ async function choosePhoto(e){const f=e.target.files?.[0];e.target.value='';if(!f)return;setError('');if(!photoTypes.includes(f.type)||f.size>500000){setError('Choose JPEG, PNG or WebP under 500 KB.');return;}setReading(true);try{setAvatar(await readFile(f));setNewPhoto(true);}catch(e){setError(e.message);}finally{setReading(false);}}
+ async function chooseDocuments(e){const files=Array.from(e.target.files||[]);e.target.value='';if(!files.length)return;setError('');if(documents.length+files.length>5||files.some(f=>!docTypes.includes(f.type)||!f.size||f.name.length>120)||documents.reduce((n,f)=>n+f.size,0)+files.reduce((n,f)=>n+f.size,0)>DOC_LIMIT){setError('Choose up to five PDF, JPG or PNG files; combined size 2 MB maximum.');return;}setReading(true);try{const next=await Promise.all(files.map(async f=>({name:f.name,mime:f.type,size:f.size,base64:(await readFile(f)).split(',')[1]})));setDocuments(d=>[...d,...next]);}catch(e){setError(e.message);}finally{setReading(false);}}
+ async function submit(e){
+  e.preventDefault();if(pending.current||reading)return;setError('');
+  const form=Object.fromEntries(new FormData(e.currentTarget));form.pan=String(form.pan||'').trim().toUpperCase();form.identityPermission=form.identityPermission==='on';form.documents=documents.map(({name,mime,base64})=>({name,mime,base64}));if(newPhoto)form.avatar=avatar;else delete form.avatar;
+  if(category&&!productId){setError('Select a catalogue product, or clear the product category.');return;}
+  if(productId)form.productId=String(productId);else if(!editing||initial)form.productId='';else delete form.productId;
+  if((form.pan||form.aadhaarLast4||documents.length)&&!form.identityPermission){setError('Confirm permission before saving identity references or documents.');return;}
+  pending.current=true;setSaving(true);try{await ctx.run('customer.save',{form,id:c?.id},()=>{closeCamera();ctx.go('customers');});}catch(e){setError(e.message||'Unable to save customer');}finally{pending.current=false;setSaving(false);}
+ }
+ const brands=unique(products.filter(p=>p.category===category).map(p=>p.brand));
+ const models=products.filter(p=>p.category===category&&p.brand===brand);
+ const selected=products.find(p=>String(p.id)===String(productId));
+ if(editing&&!c)return <Empty>Customer not found</Empty>;
+ return <div className="cr-page"><Heading title={editing?'Edit customer':'Add customer'} subtitle="Customer profile and product enquiry" back={()=>ctx.go('customers')}/>
+ <form className="cr-form" onSubmit={submit}>
+ <Section title="Customer photo"><div className="cr-photo"><CustomerAvatar src={avatar} name={c?.name||'Customer'}/><div className="cr-photo-controls"><button type="button" className="cr-btn" onClick={startCamera} disabled={saving||reading||camera}>Open camera</button><label className="cr-upload">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={choosePhoto} disabled={saving||reading}/></label><p>JPEG, PNG or WebP · max 500 KB</p></div></div>{camera&&<div className="cr-camera"><video ref={video} autoPlay playsInline muted/><div className="cr-actions"><button type="button" className="cr-btn" onClick={capture}>Capture photo</button><button type="button" className="cr-btn outline" onClick={closeCamera}>Close camera</button></div></div>}</Section>
+ <Section title="Personal and contact information"><div className="cr-grid">
+ <Input label="Full name" name="name" defaultValue={c?.name||''} maxLength={160} required/>
+ <Input label="Father’s name" name="fatherName" defaultValue={c?.fatherName||''} maxLength={160} optional/>
+ <Input label="Mobile number" name="mobile" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} defaultValue={c?.mobile||''} required/>
+ <Input label="Alternate mobile" name="alternate" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} defaultValue={c?.alternate||''} optional/>
+ <Input label="Email" name="email" type="email" defaultValue={c?.email||''} maxLength={160} optional/>
+ <Input label="Occupation" name="occupation" defaultValue={c?.occupation||''} maxLength={100} optional/>
+ </div></Section>
+ <Section title="Address"><div className="cr-grid"><label className="cr-field wide"><span>Full address</span><textarea name="address" rows={3} maxLength={500} defaultValue={c?.address||''}/></label><Input label="City" name="city" defaultValue={c?.city||ctx.actor.city||''} maxLength={100} required/><Input label="State" name="state" defaultValue={c?.state||''} maxLength={100} optional/><Input label="PIN code" name="pin" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} defaultValue={c?.pin||''} optional/></div></Section>
+ <Section title="Identity references and documents"><div className="cr-grid"><Input label="Aadhaar – last 4 digits only" name="aadhaarLast4" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} placeholder={c?.aadhaarLast4?'Saved: XXXX XXXX '+c.aadhaarLast4:'XXXX'} optional/><Input label="PAN number" name="pan" autoComplete="off" pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]" maxLength={10} placeholder={c?.panLast4?'Saved: ******'+c.panLast4:'ABCDE1234F'} optional/></div>
+ <p className="cr-note">Do not enter or upload an unmasked Aadhaar number. PAN is encrypted on save. These are not verified KYC records.</p>
+ <label className="cr-doc-upload"><strong>Upload supporting documents</strong><span>PDF, JPG, PNG · up to 5 files · total 2 MB</span><input type="file" multiple accept="application/pdf,image/jpeg,image/png" onChange={chooseDocuments} disabled={reading||saving}/></label>
+ {documents.length>0&&<ul className="cr-doc-list">{documents.map((d,i)=><li key={i}><span>{d.name} ({Math.ceil(d.size/1024)} KB)</span><button type="button" onClick={()=>setDocuments(v=>v.filter((_,j)=>j!==i))} disabled={saving||reading}>Remove</button></li>)}</ul>}
+ {editing&&<p className="cr-note">Previously uploaded documents remain available in the customer record.</p>}
+ <label className="cr-check"><input type="checkbox" name="identityPermission"/><span>I have permission to record the optional identity references and supporting documents for this customer.</span></label></Section>
+ <Section title="Interested product"><p className="cr-note">Optional. Product assignment and inventory unit selection happen during EMI sale.</p><div className="cr-grid">
+ <label className="cr-field"><span>Product category</span><select value={category} onChange={e=>{setCategory(e.target.value);setBrand('');setProduct('');}}><option value="">No product selected</option>{unique([...standardCategories,...products.map(p=>p.category)]).map(v=><option key={v}>{v}</option>)}</select></label>
+ <label className="cr-field"><span>Brand / company</span><select value={brand} disabled={!category||!brands.length} onChange={e=>{setBrand(e.target.value);setProduct('');}}><option value="">Select brand</option>{brands.map(v=><option key={v}>{v}</option>)}</select></label>
+ <label className="cr-field wide"><span>Model / product</span><select value={productId} disabled={!brand||!models.length} onChange={e=>setProduct(e.target.value)}><option value="">Select model or SKU</option>{models.map(p=><option key={p.id} value={p.id}>{p.model||p.name} · {p.sku||p.name}{Number.isFinite(p.stock)?' · '+p.stock+' in stock':''}</option>)}</select></label></div>
+ {category&&!brands.length&&<p className="cr-note">No active products in this category. Add brands and models from Products / Inventory, then return to this form. You can also register without selecting a product.</p>}
+ {selected&&<div className="cr-product-summary"><strong>{selected.name}</strong><span>{identifierHelp(selected)}</span></div>}
+ </Section>
+ {error&&<p className="cr-error" role="alert">{error}</p>}<div className="cr-footer"><button type="button" className="cr-btn outline" onClick={()=>ctx.go('customers')} disabled={saving}>Cancel</button><button type="submit" className="cr-btn" disabled={saving||reading||ctx.busy}>{saving?'Saving…':editing?'Save changes':'Register customer'}</button></div>
+ </form></div>;
+}

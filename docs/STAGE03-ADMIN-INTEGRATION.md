@@ -1,0 +1,5 @@
+# Stage 03 initial frontend integration
+
+Live Admin dashboard and profile business settings now call `/web/admin/*` through the existing authenticated API client. Existing purple layout and other roles remain unchanged. Admin login now accepts the authenticator code. Dashboard filters and quick actions, profile/contact/GST/support, banner text/order/status, masked bank details, draft configuration, agreement draft version creation, business file upload/download and recent audit events are connected. Missing metrics are displayed as unavailable. No fake provider data is added.
+
+Set VITE_API_URL to the backend `/api/v1` base (or use a same-origin reverse proxy). Install dependencies and run `npm run dev` / `npm run build`. The existing offline presentation bundle is unchanged and does not include these live features. Vite was unavailable here, so no new production bundle or browser acceptance claim is made. See STAGE03-UNIT-TESTS.txt, STAGE03-SYNTAX.txt, STAGE03-BUILD.txt. Remaining: actual live acceptance, dashboard image rendering and drilldown refinement, provider settings/security administration and full financial reporting. Stage 04 not started.

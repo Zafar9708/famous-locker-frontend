@@ -1,0 +1,21 @@
+{
+  "base": "Famous-Communication-Frontend-Stage15-Financial-Recovery-Update.zip",
+  "added": [
+    "Famous-Communication-Frontend/docs/stage15-cancellation-evidence/README.md",
+    "Famous-Communication-Frontend/docs/stage15-cancellation-evidence/build.log",
+    "Famous-Communication-Frontend/docs/stage15-cancellation-evidence/fe-syntax.log",
+    "Famous-Communication-Frontend/docs/stage15-cancellation-evidence/fe.log",
+    "Famous-Communication-Frontend/src/features/CheckoutReturnEvidence.jsx",
+    "Famous-Communication-Frontend/src/features/checkout-return-evidence.js",
+    "Famous-Communication-Frontend/tests/stage15-checkout-return.test.js"
+  ],
+  "modified": [
+    "Famous-Communication-Frontend/src/features/Analytics.jsx",
+    "Famous-Communication-Frontend/src/features/CustomerOverview.jsx",
+    "Famous-Communication-Frontend/src/features/LiveEmi.jsx",
+    "Famous-Communication-Frontend/src/features/LoanViews.jsx",
+    "Famous-Communication-Frontend/src/features/loanBook.js",
+    "Famous-Communication-Frontend/src/pages/Dashboard.jsx"
+  ],
+  "deleted": []
+}

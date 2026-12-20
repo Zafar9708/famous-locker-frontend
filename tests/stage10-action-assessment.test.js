@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+test('provider view renders backend action assessments without command controls',()=>{const s=readFileSync(new URL('../src/features/ProviderAccountCheck.jsx',import.meta.url),'utf8');assert.ok(s.includes('r.actions.map(x=>[x.label,x.state])'));assert.ok(s.includes('No action is enabled by this assessment.'));});

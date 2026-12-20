@@ -1,0 +1,24 @@
+.fc-simulator { margin-block: 16px; min-width: 0; }
+.fc-sim-header { display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; }
+.fc-sim-header h3 { margin: 0; font-size: 1.1rem; }
+.fc-sim-header p { margin: 4px 0 0; font-size: .85rem; }
+.fc-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 12px; margin-top: 16px; }
+.fc-sim-card { min-width: 0; border: 1px solid #a98be77a; border-radius: 14px;
+  padding: 14px; display: grid; gap: 12px; }
+.fc-sim-screen { display: grid; place-content: center; text-align: center; gap: 6px;
+  min-height: 112px; color: white; border-radius: 10px;
+  background: linear-gradient(135deg,#7138ed,#5120ba); padding: 12px; }
+.fc-sim-screen.is-locked { background: #312054; }
+.fc-sim-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fc-simulator .btn { min-height: 44px; white-space: normal; padding: 8px 12px; font-size: .85rem; }
+.fc-simulator .btn:disabled { opacity: .55; cursor: not-allowed; }
+.fc-sim-connection { font-size: .85rem; }
+.fc-sim-error { color: #b91c1c; background: #fef2f2; padding: 10px; border-radius: 8px; }
+.fc-sim-card details { font-size: .8rem; overflow-wrap: anywhere; }
+.fc-sim-card summary { cursor: pointer; }
+@media (max-width: 480px) {
+  .fc-sim-buttons { width: 100%; }
+  .fc-sim-card .btn { flex: 1 1 auto; }
+}

@@ -1,0 +1,11 @@
+export const standardCategories=['Mobile','Tablet','Smart TV','Normal TV','Refrigerator','Air Conditioner','Washing Machine','Laptop','Desktop Computer','Inverter','Battery','Electronics','Other Products'];
+export const activeProducts=products=>products.filter(p=>p.status!=='Inactive'&&p.status!=='Archived');
+export const unique=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+export function identifierHelp(product) {
+ if(!product)return '';
+ const type=product.identifierType;
+ if(type==='imei'||type==='dual-imei')return type==='dual-imei'?'IMEI 1 and IMEI 2 will come from the selected inventory unit during EMI sale.':'IMEI will come from the selected inventory unit during EMI sale.';
+ if(type==='serial')return 'Serial number will come from the selected inventory unit during EMI sale.';
+ if(type==='quantity')return 'Quantity-based product. No IMEI or serial number is required.';
+ return 'Identifier requirements will be checked against inventory during EMI sale.';
+}

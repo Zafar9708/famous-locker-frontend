@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createApiClient} from '../src/services/api/client.js';
+test('admin request preserves credentials and encodes scope/date filters',async()=>{let sent;const api=createApiClient('https://example.test/api/v1',async(url,opts)=>{sent={url,opts};return {ok:true,json:async()=>({data:[]})}});await api('/web/admin/dashboard',{query:{scope:'network',from:'2026-01-01',search:'a&b'}});assert.equal(new URL(sent.url).searchParams.get('search'),'a&b');assert.equal(new URL(sent.url).searchParams.get('scope'),'network');assert.equal(sent.opts.credentials,'include');});
+test('admin mutation carries CSRF and JSON body',async()=>{let sent;const api=createApiClient('https://example.test/api/v1',async(url,opts)=>{sent=opts;return {ok:true,json:async()=>({data:{}})}});await api('/web/admin/settings',{method:'PUT',csrfToken:'token',body:{revision:1,settings:{name:'Test'}}});assert.equal(sent.headers['X-CSRF-Token'],'token');assert.equal(JSON.parse(sent.body).revision,1);});

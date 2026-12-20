@@ -1,0 +1,20 @@
+{
+  "base_archive": "Famous-Communication-Frontend-Stage15-GST-Return-Update.zip",
+  "added": [
+    "Famous-Communication-Frontend/docs/stage15-round2-evidence/README.md",
+    "Famous-Communication-Frontend/docs/stage15-round2-evidence/build-final.exit",
+    "Famous-Communication-Frontend/docs/stage15-round2-evidence/build-final.log",
+    "Famous-Communication-Frontend/docs/stage15-round2-evidence/frontend-final.log",
+    "Famous-Communication-Frontend/docs/stage15-round2-evidence/jsx-final.exit",
+    "Famous-Communication-Frontend/docs/stage15-round2-evidence/jsx-final.log",
+    "Famous-Communication-Frontend/src/features/BasketFields.jsx",
+    "Famous-Communication-Frontend/src/features/basket-payload.js",
+    "Famous-Communication-Frontend/tests/stage15-basket-ui.test.js"
+  ],
+  "modified": [
+    "Famous-Communication-Frontend/src/features/AdminFinancingPlans.jsx",
+    "Famous-Communication-Frontend/src/features/LiveEmi.jsx",
+    "Famous-Communication-Frontend/src/features/adminPlan.js"
+  ],
+  "removed": []
+}

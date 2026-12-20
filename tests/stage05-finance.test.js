@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {walletInput} from '../src/features/finance-input.js';
+const v={kind:'credit',amount:'12.09',creditReference:'utr-123',evidence:'bank receipt'};
+test('wallet amounts converted exactly to integer paise',()=>{assert.deepEqual(walletInput(v),{kind:'credit',amount:1209,creditReference:'UTR-123',evidence:'bank receipt'});for(const amount of ['0','-1','1.001','1e3','NaN'])assert.throws(()=>walletInput({...v,amount}));});
+test('credit and compensation require evidence and exact original identifier',()=>{assert.throws(()=>walletInput({...v,creditReference:''}));assert.throws(()=>walletInput({...v,evidence:'x'}));assert.throws(()=>walletInput({...v,kind:'reverse'}));assert.equal(walletInput({...v,kind:'release',relatedEntryId:'a'.repeat(24)}).relatedEntryId,'a'.repeat(24));});

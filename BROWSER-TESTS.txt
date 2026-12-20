@@ -1,0 +1,29 @@
+Admin login pass
+customer 360, switch preview, dark theme, EMI calculator pass
+Super Distributor login pass
+Distributor login pass
+Retailer login pass
+retailer mobile width and restricted route pass
+Staff login pass
+Customer login pass
+No uncaught browser errors
+Retailer wallet review saved; no horizontal overflow
+Loan lifecycle and agreement preview render
+Notification filter renders
+Category creation and 390px width passed
+Custom category selectable in product form
+Catalogue edit, archive and restore passed
+Browser XLSX download and workbook parse passed
+Accounting fails closed without verified ledger
+Receipt and Hindi agreement preview passed
+Hindi preference, navigation and translated page heading passed
+No uncaught browser errors
+Admin login pass
+customer 360, switch preview, dark theme, EMI calculator pass
+Super Distributor login pass
+Distributor login pass
+Retailer login pass
+retailer mobile width and restricted route pass
+Staff login pass
+Customer login pass
+No uncaught browser errors

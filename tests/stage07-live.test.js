@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('../src/features/LiveEmi.jsx',import.meta.url),'utf8');const workspace=readFileSync(new URL('../src/WorkspaceView.jsx',import.meta.url),'utf8');
+test('live EMI routes use server execution rather than local loan commands',()=>{assert.match(workspace,/mode==='live'\?LiveEmi:SaleWizard/);for(const path of ['/emi/plan-quote','/emi/checkouts','/collections/loans/','/collections/requests/'])assert.ok(source.includes(path));assert.ok(!source.includes('loan.create'));});
+test('financial writes retain request key for same request in current page',()=>{assert.ok(source.includes('retry.current.get(signature)'));assert.ok(source.includes('retry.current.set(signature,key)'));});

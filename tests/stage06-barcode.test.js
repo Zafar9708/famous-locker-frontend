@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {barcode39,barcodeId} from '../src/features/catalogue-barcode.js';
+test('record barcode has start/stop and quiet zones and stable geometry',()=>{const b=barcode39('ab0123456789abcdef012345');assert.equal(b.id,'AB0123456789ABCDEF012345');assert.equal(b.bars.length,26*5);assert.equal(b.bars[0].x,10);assert.ok(b.width-b.bars.at(-1).x-b.bars.at(-1).w>=10);assert.throws(()=>barcodeId('<script>'));});

@@ -1,0 +1,27 @@
+[
+  {
+    "operation": "executePostDevicesIdReviews",
+    "stage12": "59d978de47af32e328c10b25e8ee14f1803cabaf0234f0a1f075dc4e05bcc17e",
+    "stage13": "53590d67b8253501097afbcdb77f7cd8e6bfd8bdf3aba0049c844f1432f2788c"
+  },
+  {
+    "operation": "executePostDevicesReviewsIdDecision",
+    "stage12": "a61c3e90b37b35ba92932bfe619438506d5ed594a84341ab00f5422ab082e8ee",
+    "stage13": "01f7650e1ffbd591db97235f04107635e03266efe7ee76158aa8ed9e1a850a10"
+  },
+  {
+    "operation": "executeGetPortalLoansIdAgreement",
+    "stage12": "6f63b989305430c4691cbdb885c7374f95a17e0493851aea0e9cc149cd1c8a61",
+    "stage13": "3efb00ff8f9a1cda13147e85748c71db1e01d92c15c700f3c0dbe0576fbe3ad4"
+  },
+  {
+    "operation": "executeGetPortalTickets",
+    "stage12": "da3503a3d5fe01a95ffde958d9a7d44f81b1a913dd9044006a2a158b1dd533c0",
+    "stage13": "a3a6fc1450773ba9a796c46177111a7738644842d09b22ef26caac7b50a73d8b"
+  },
+  {
+    "operation": "executeGetPortalCustomersIdContact",
+    "stage12": "fc2cb8952343d1af493ae279658217e7a14fbc056c96818f3346eee129ef676e",
+    "stage13": "2a6365dca2ad6521bb8c0bbcd13d07423aa889ef62d47c47e78bf1b00537e9e3"
+  }
+]

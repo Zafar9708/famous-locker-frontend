@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {basketReturnPayload} from '../src/features/basket-return-payload.js';
+const a='a'.repeat(24),b='b'.repeat(24);const basket={enabled:true,items:[{identifierType:'serial',quantity:1,unitIds:[a]},{identifierType:'serial',quantity:1,unitIds:[b]}]};
+test('explicit full basket confirmations',()=>{assert.deepEqual(basketReturnPayload(basket,{['returned_'+a]:'yes',['returned_'+b]:'yes'}),{fullBasketReturned:true,returnedUnitIds:[a,b]});assert.throws(()=>basketReturnPayload(basket,{['returned_'+a]:'yes'}));});
+test('unsupported and duplicate basket returns blocked',()=>{assert.throws(()=>basketReturnPayload({...basket,enabled:false},{}));assert.throws(()=>basketReturnPayload({...basket,items:[basket.items[0],basket.items[0]]},{['returned_'+a]:'yes'}));assert.deepEqual(basketReturnPayload(null,{}),{});});

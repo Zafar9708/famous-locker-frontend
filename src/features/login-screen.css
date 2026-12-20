@@ -1,0 +1,735 @@
+
+/* =========================================
+   FAMOUS COMMUNICATION
+   PROFESSIONAL LOGIN PAGE
+========================================= */
+
+.fc-auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 44px);
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      #eee5ff,
+      transparent 65%
+    ),
+    #e4ebfc;
+
+  color: #19142d;
+  line-height: 1.5;
+}
+
+.fc-auth * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   MAIN LOGIN CONTAINER
+========================================= */
+
+.fc-auth-shell {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
+
+  width: min(100%, 1120px);
+  min-width: 0;
+
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+
+  box-shadow: 0 24px 75px #29156a25;
+
+  border: 1px solid #e1d7f6;
+}
+
+/* =========================================
+   LEFT BRANDING SECTION
+========================================= */
+
+.fc-auth-brand {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: 50px;
+
+  padding: clamp(28px, 4vw, 56px);
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #7639f5 0%,
+    #5720d0 48%,
+    #29156a 100%
+  );
+}
+
+.fc-auth-brand::before,
+.fc-auth-brand::after {
+  content: '';
+
+  position: absolute;
+
+  width: 380px;
+  height: 380px;
+
+  right: -210px;
+  top: -120px;
+
+  border: 1px solid #ffffff22;
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.fc-auth-brand::after {
+  width: 520px;
+  height: 520px;
+
+  right: -290px;
+  top: -190px;
+}
+
+/* =========================================
+   COMPANY BRAND
+========================================= */
+
+.fc-auth-brandname {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  position: relative;
+}
+
+.fc-auth-mark {
+  display: grid;
+  place-items: center;
+
+  background: #ffffff20;
+  border: 1px solid #ffffff35;
+
+  border-radius: 14px;
+
+  width: 52px;
+  height: 52px;
+
+  flex: none;
+}
+
+/* =========================================
+   BRANDING TEXT
+========================================= */
+
+.fc-auth-intro {
+  position: relative;
+}
+
+.fc-auth-kicker {
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+
+  color: #eee5ff;
+}
+
+.fc-auth-intro h2 {
+  font-size: clamp(29px, 3.5vw, 43px);
+  line-height: 1.12;
+  letter-spacing: -1.3px;
+
+  margin: 16px 0;
+
+  color: #ffffff;
+}
+
+.fc-auth-intro p {
+  font-size: 15px;
+
+  color: #f0eaff;
+
+  max-width: 340px;
+
+  margin: 0;
+}
+
+/* =========================================
+   PLATFORM FEATURES
+========================================= */
+
+.fc-auth-features {
+  display: grid;
+
+  gap: 17px;
+
+  margin-top: 35px;
+}
+
+.fc-auth-features > div {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  font-weight: 500;
+}
+
+.fc-auth-features > div > span {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  background: #ffffff18;
+
+  border: 1px solid #ffffff30;
+  border-radius: 11px;
+
+  flex: none;
+}
+
+.fc-auth-brand > small {
+  font-size: 12px;
+
+  color: #eee5ff;
+}
+
+/* =========================================
+   RIGHT LOGIN SECTION
+========================================= */
+
+.fc-auth-content {
+  display: grid;
+  place-items: center;
+
+  padding: clamp(24px, 4.5vw, 62px);
+
+  min-width: 0;
+
+  background: #ffffff;
+}
+
+.fc-auth-card {
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+}
+
+/* =========================================
+   LOGIN HEADER
+========================================= */
+
+.fc-auth-heading {
+  margin-bottom: 25px;
+}
+
+.fc-auth-tag {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #5720d0;
+  background: #eee5ff;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fc-auth-heading h1 {
+  font-size: clamp(28px, 3vw, 36px);
+
+  letter-spacing: -1px;
+  color: #29156a;
+
+  margin: 12px 0 6px;
+
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.fc-auth-heading p {
+  color: #635a77;
+
+  font-size: 14px;
+
+  margin: 0;
+}
+
+/* =========================================
+   LOGIN FORM
+========================================= */
+
+.fc-auth-form {
+  display: grid;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.fc-auth-field {
+  display: grid;
+
+  gap: 7px;
+
+  min-width: 0;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #29156a;
+}
+
+/* =========================================
+   FORM INPUT FIELDS
+========================================= */
+
+.fc-auth-input {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 52px;
+
+  padding: 0 13px;
+
+  border: 1px solid #ded7ed;
+  border-radius: 10px;
+
+  background: #faf9fd;
+
+  color: #77639e;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.fc-auth-input:focus-within {
+  border-color: #7639f5;
+
+  box-shadow: 0 0 0 3px #7639f51c;
+
+  background: #ffffff;
+}
+
+.fc-auth-input > svg {
+  flex: none;
+}
+
+.fc-auth-input input,
+.fc-auth-input select {
+  width: 100%;
+  min-width: 0;
+
+  flex: 1;
+
+  border: 0;
+  background: transparent;
+
+  color: #19142d;
+
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+
+  padding: 12px 0;
+
+  outline: none;
+  box-shadow: none;
+}
+
+.fc-auth-input input:focus,
+.fc-auth-input select:focus {
+  outline: none;
+}
+
+.fc-auth-input input::placeholder {
+  color: #81788e;
+
+  font-size: 14px;
+}
+
+.fc-auth-input select {
+  cursor: pointer;
+}
+
+/* =========================================
+   MOBILE NUMBER PREFIX
+========================================= */
+
+.fc-auth-prefix {
+  font-size: 14px;
+
+  border-right: 1px solid #ded7ed;
+
+  padding-right: 9px;
+
+  flex: none;
+}
+
+/* =========================================
+   PASSWORD SHOW / HIDE
+========================================= */
+
+.fc-auth-eye {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  min-height: 44px;
+
+  background: transparent;
+
+  color: #5720d0;
+
+  flex: none;
+
+  margin-right: -8px;
+
+  border: none;
+  border-radius: 7px;
+
+  cursor: pointer;
+}
+
+.fc-auth-eye:hover {
+  background: #eee5ff;
+}
+
+.fc-auth-field small {
+  font-size: 12px;
+  color: #635a77;
+  font-weight: 400;
+}
+
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
+
+.fc-auth-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fc-auth-actions button,
+.fc-auth-bottom button {
+  background: transparent;
+
+  color: #5720d0;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  padding: 8px 0;
+
+  min-height: 44px;
+
+  border: none;
+
+  cursor: pointer;
+}
+
+.fc-auth-actions button:hover,
+.fc-auth-bottom button:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.fc-auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  width: 100%;
+  min-height: 52px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    110deg,
+    #7639f5,
+    #5720d0
+  );
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-shadow: 0 7px 16px #5720d025;
+
+  cursor: pointer;
+
+  transition:
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fc-auth-submit:not(:disabled):hover {
+  filter: brightness(1.06);
+
+  box-shadow: 0 9px 22px #5720d035;
+}
+
+.fc-auth-submit:disabled,
+.fc-auth-actions button:disabled,
+.fc-auth-bottom button:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ACCOUNT ACTIVATION LINKS
+========================================= */
+
+.fc-auth-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+
+  color: #635a77;
+
+  font-size: 13px;
+}
+
+/* =========================================
+   LOGIN FOOTER
+========================================= */
+
+.fc-auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border-top: 1px solid #eeeaf5;
+
+  padding-top: 17px;
+
+  margin-top: 20px;
+
+  color: #635a77;
+
+  font-size: 12px;
+
+  text-align: center;
+}
+
+.fc-auth-footer svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ERROR AND STATUS MESSAGES
+========================================= */
+
+.fc-auth-error,
+.fc-auth-status {
+  padding: 12px;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  overflow-wrap: anywhere;
+
+  margin: 0 0 14px;
+}
+
+.fc-auth-error {
+  background: #fff1f3;
+
+  color: #a51a31;
+
+  border: 1px solid #f4c5cf;
+}
+
+.fc-auth-status {
+  background: #eee5ff;
+
+  color: #5720d0;
+}
+
+.fc-auth button:focus-visible {
+  outline: 3px solid #a88aff;
+
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+  .fc-auth-shell {
+    grid-template-columns: 1fr;
+
+    max-width: 560px;
+  }
+
+  .fc-auth-brand {
+    padding: 24px 28px;
+
+    gap: 0;
+  }
+
+  .fc-auth-brandname {
+    font-size: 19px;
+  }
+
+  .fc-auth-intro,
+  .fc-auth-brand > small {
+    display: none;
+  }
+
+  .fc-auth-content {
+    padding: 30px 28px;
+  }
+
+  .fc-auth-card {
+    max-width: none;
+  }
+
+  .fc-auth {
+    align-items: start;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .fc-auth {
+    padding: 12px;
+  }
+
+  .fc-auth-shell {
+    border-radius: 18px;
+  }
+
+  .fc-auth-brand {
+    padding: 20px;
+  }
+
+  .fc-auth-content {
+    padding: 26px 20px;
+  }
+
+  .fc-auth-mark {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+  }
+
+  .fc-auth-heading h1 {
+    font-size: 28px;
+  }
+
+  .fc-auth-input {
+    min-height: 50px;
+  }
+
+  .fc-auth-input input::placeholder {
+    font-size: 12px;
+  }
+
+  .fc-auth-form {
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 380px) {
+  .fc-auth {
+    padding: 8px;
+  }
+
+  .fc-auth-shell {
+    border-radius: 15px;
+  }
+
+  .fc-auth-brand {
+    padding: 18px;
+  }
+
+  .fc-auth-content {
+    padding: 23px 16px;
+  }
+
+  .fc-auth-input {
+    gap: 7px;
+
+    padding: 0 10px;
+  }
+
+  .fc-auth-heading h1 {
+    font-size: 27px;
+  }
+
+  .fc-auth-prefix {
+    padding-right: 6px;
+  }
+
+  .fc-auth-footer {
+    font-size: 11px;
+  }
+
+  .fc-auth-bottom {
+    gap: 5px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-auth * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

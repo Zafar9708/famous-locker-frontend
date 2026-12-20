@@ -1,0 +1,13 @@
+{
+  "base": "Famous-Communication-Frontend-Stage15-Down-Payment-Return-Update.zip",
+  "added": [
+    "Famous-Communication-Frontend/docs/stage15-collected-return-evidence/README.md",
+    "Famous-Communication-Frontend/docs/stage15-collected-return-evidence/build.log",
+    "Famous-Communication-Frontend/docs/stage15-collected-return-evidence/frontend.log",
+    "Famous-Communication-Frontend/docs/stage15-collected-return-evidence/jsx.log"
+  ],
+  "modified": [
+    "Famous-Communication-Frontend/src/features/LiveEmi.jsx"
+  ],
+  "deleted": []
+}

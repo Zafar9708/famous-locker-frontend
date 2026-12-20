@@ -1,0 +1,41 @@
+/* Scoped to product catalogue and inventory workflows. */
+.pc-page,.pc-stock{min-width:0;max-width:100%;--pc-border:color-mix(in srgb,var(--text) 13%,transparent)}
+.pc-page .pagehead{margin-bottom:14px}
+.pc-page .btn,.pc-stock .btn{min-height:38px;padding:8px 14px;font-size:14px;line-height:1.3;white-space:normal}
+.pc-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:5px;background:var(--white);border:1px solid var(--pc-border);border-radius:12px;margin:0 0 16px}
+.pc-tabs button{background:transparent;color:var(--text);font-weight:600;padding:10px 16px;border-radius:8px;flex:0 1 auto;text-align:center}
+.pc-tabs button[aria-current=page]{background:var(--purple);color:white}
+.pc-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px;margin:0 0 14px}
+.pc-metrics>div{display:grid;gap:8px;padding:14px 16px;background:var(--white);border:1px solid var(--pc-border);border-radius:12px}
+.pc-metrics span{font-size:13px;opacity:.8}.pc-metrics strong{font-size:24px;line-height:1.1;color:var(--navy)}
+.pc-filter{padding:14px!important;margin-bottom:16px;display:grid;gap:12px}
+.pc-filter .searchbar{margin:0;min-height:42px;border-radius:9px}
+.pc-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}
+.pc-filter-grid label,.pc-editor label,.pc-stock label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}
+.pc-filter-grid select,.pc-editor input:not([type=file]),.pc-editor select,.pc-editor textarea,.pc-stock input:not([type=file]),.pc-stock select,.pc-stock textarea{width:100%;min-width:0;min-height:40px;border-radius:8px;border:1px solid var(--pc-border);background:var(--white);color:var(--text);padding:9px 11px;font-size:14px}
+.pc-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.pc-section-head h2,.pc-section-head p{margin:0}.pc-section-head p{font-size:13px}
+.pc-filter .pc-section-head{margin:0}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:14px}
+.pc-card{display:flex;flex-direction:column;min-width:0;padding:13px!important;gap:9px;border:1px solid var(--pc-border);border-radius:13px;box-shadow:none}
+.pc-art{height:auto!important;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:var(--light);display:grid;place-items:center;margin:0!important}
+.pc-art img{width:100%;height:100%;object-fit:contain;max-height:240px}
+.pc-card-meta,.pc-card-price{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.pc-card-meta>span:first-child{color:var(--navy);font-weight:600}
+.pc-badge{border-radius:20px;font-size:11px;font-weight:700;padding:4px 8px;white-space:nowrap}.pc-badge.in-stock{background:#d9f5e4;color:#116436}.pc-badge.low-stock{background:#fff0c9;color:#875100}.pc-badge.out-of-stock{background:#fee2e2;color:#991b1b}
+.pc-card h3{font-size:16px;line-height:1.35;min-height:2.7em;margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-card .pc-sku{margin:0;font-size:12px;overflow-wrap:anywhere}.pc-card-price{margin-top:auto;padding-top:6px}.pc-card-price strong{font-size:19px;color:var(--navy)}.pc-card-actions{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:7px;margin-top:5px}.pc-card-actions .btn{padding:8px 5px;font-size:13px}
+.pc-page .pc-editor{width:100%;max-width:none;background:transparent;box-shadow:none;padding:0;display:grid;gap:14px}
+.pc-editor-section,.pc-editor-footer{background:var(--white);padding:18px;border:1px solid var(--pc-border);border-radius:12px}
+.pc-editor-section h3{padding-bottom:12px;border-bottom:1px solid var(--pc-border);margin-bottom:14px}.pc-editor .formgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;align-items:start}
+.pc-editor .form-photo{flex-wrap:wrap}.pc-editor .form-photo .pc-art{width:130px;flex:0 0 130px}.pc-editor .fc-gallery img{max-width:120px;max-height:100px;object-fit:contain}
+.pc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.pc-editor-footer{justify-content:flex-end}
+.pc-stock{padding:18px!important;margin-top:12px}.pc-stock .form{max-width:none;width:100%;box-shadow:none;padding:12px;border:1px solid var(--pc-border);border-radius:10px;margin:10px 0;gap:12px}
+.pc-stock .pc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:end}
+.pc-stock .pc-form:has(textarea) label:has(textarea){grid-column:1/-1}
+.pc-stock .pc-search-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.pc-stock .pc-search-grid .form{display:flex;align-items:end;flex-wrap:wrap}.pc-stock .pc-search-grid label{flex:1 1 150px}
+.pc-stock .nw-table-scroll{max-width:100%;overflow:auto}.pc-stock .nw-table th,.pc-stock .nw-table td{padding:10px 12px;font-size:13px}.pc-stock .nw-pagination{gap:8px;flex-wrap:wrap}.pc-stock .nw-table td{overflow-wrap:anywhere}.pc-stock .nw-table{min-width:560px}
+.pc-selected{scroll-margin-top:100px;border-top:1px solid var(--pc-border);padding-top:16px;margin-top:18px;min-width:0}
+.pc-disclosure{border:1px solid var(--pc-border);padding:12px;border-radius:10px;margin:12px 0;min-width:0}.pc-disclosure summary{font-weight:700;color:var(--navy);cursor:pointer}.pc-disclosure[open] summary{margin-bottom:12px}.pc-message{padding:10px;background:var(--light);border-radius:8px;overflow-wrap:anywhere}
+.pc-stock input[type=file],.pc-editor input[type=file]{max-width:100%;min-width:0}
+@media(max-width:600px){.pc-page .pagehead{align-items:flex-start;flex-wrap:wrap}.pc-tabs button{flex:1 1 auto;padding:9px 10px;font-size:13px}.pc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:9px}.pc-card{padding:10px!important}.pc-card-price strong{font-size:16px}.pc-card h3{font-size:14px}.pc-card-actions{grid-template-columns:1fr}.pc-stock,.pc-editor-section{padding:12px!important}.pc-stock .pc-form{grid-template-columns:1fr}.pc-editor-footer .btn{flex:1}.pc-stock .pc-actions .btn{flex:1}}

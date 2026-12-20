@@ -1,0 +1,21 @@
+{
+  "base": "Famous-Communication-Frontend-Stage12-Local-Status-Update.zip",
+  "deleted": [],
+  "modified": [
+    "src/components/DeviceActionPanel.jsx",
+    "src/features/CustomerDeviceRecords.jsx",
+    "src/features/CustomerOverview.jsx",
+    "src/pages/Customers.jsx"
+  ],
+  "added": [
+    "docs/STAGE13-SAFEGUARDS.md",
+    "src/features/CustomerSafeguards.jsx",
+    "src/features/LocalReleaseReview.jsx",
+    "src/features/customer-safeguards-policy.js",
+    "tests/evidence/stage13/intentional-operation-fingerprints.json",
+    "tests/evidence/stage13/production-build-attempt.log",
+    "tests/evidence/stage13/syntax.log",
+    "tests/evidence/stage13/unit-tests.log",
+    "tests/stage13-customer-safeguards.test.js"
+  ]
+}

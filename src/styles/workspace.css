@@ -1,0 +1,915 @@
+/* ========================================
+   WORKSPACE DESIGN VARIABLES
+======================================== */
+
+.fc-shell {
+  --shell-header: 64px;
+  --shell-sidebar: 260px;
+  --shell-border: #e6e0f2;
+  --shell-muted: #716b83;
+  --shell-hover: #f2edff;
+
+  min-height: 100vh;
+  background: var(--lav);
+  color: var(--text);
+}
+
+/* Dark theme */
+
+[data-theme="dark"] .fc-shell {
+  --shell-border: #473b60;
+  --shell-muted: #c1b5d9;
+  --shell-hover: #352750;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.fc-shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  height: var(--shell-header);
+  padding: 0 22px;
+
+  background: #7639f5;
+  color: #ffffff;
+
+  box-shadow: 0 2px 12px #29156a1a;
+}
+
+.fc-shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-shell-brand strong {
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc-shell-logo {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+  background: #ffffff1f;
+  border: 1px solid #ffffff45;
+}
+
+/* Header actions */
+
+.fc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fc-header-action,
+.fc-header-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  border: 0;
+  border-radius: 9px;
+
+  color: #ffffff;
+  background: #ffffff14;
+}
+
+.fc-header-action {
+  position: relative;
+  width: 44px;
+}
+
+.fc-header-action:hover,
+.fc-header-profile:hover {
+  background: #ffffff2b;
+}
+
+.fc-header-profile {
+  gap: 9px;
+  padding: 4px 10px 4px 5px;
+  text-align: left;
+}
+
+/* Profile avatar */
+
+.fc-avatar {
+  display: grid;
+  place-items: center;
+
+  height: 34px;
+  width: 34px;
+
+  border-radius: 50%;
+  background: #ffffff;
+  color: #5720d0;
+
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.fc-header-identity {
+  display: grid;
+  max-width: 180px;
+  line-height: 1.35;
+}
+
+.fc-header-identity strong,
+.fc-header-identity small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fc-header-identity strong {
+  font-size: 13px;
+}
+
+.fc-header-identity small {
+  font-size: 11px;
+  color: #f2eaff;
+}
+
+/* Notification badge */
+
+.fc-unread {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+
+  min-width: 18px;
+  padding: 1px 4px;
+
+  border-radius: 12px;
+  background: #ffffff;
+  color: #5720d0;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.fc-shell .fc-menu-toggle,
+.fc-mobile-nav {
+  display: none;
+}
+
+/* ========================================
+   DESKTOP WORKSPACE LAYOUT
+======================================== */
+
+.fc-shell-grid {
+  display: grid;
+
+  grid-template-columns:
+    var(--shell-sidebar)
+    minmax(0, 1fr);
+
+  align-items: start;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.fc-desktop-sidebar {
+  position: sticky;
+  top: var(--shell-header);
+
+  height: calc(100vh - var(--shell-header));
+  height: calc(100dvh - var(--shell-header));
+
+  background: var(--white);
+  border-right: 1px solid var(--shell-border);
+}
+
+.fc-sidebar-inner {
+  height: 100%;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--white);
+  color: var(--navy);
+}
+
+/* Sidebar business information */
+
+.fc-sidebar-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 19px 15px;
+
+  border-bottom: 1px solid var(--shell-border);
+}
+
+.fc-sidebar-account > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-sidebar-account strong,
+.fc-sidebar-account small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.fc-sidebar-account strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.fc-sidebar-account small {
+  margin-top: 4px;
+  color: var(--shell-muted);
+  font-size: 11px;
+}
+
+.fc-business-icon {
+  flex: 0 0 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+  background: var(--shell-hover);
+  color: var(--navy);
+}
+
+/* Sidebar scrolling */
+
+.fc-sidebar-nav {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #cfc0f2 transparent;
+
+  padding: 12px 11px 18px;
+}
+
+/* Navigation groups */
+
+.fc-nav-group + .fc-nav-group {
+  margin-top: 18px;
+}
+
+.fc-nav-group h2 {
+  margin: 0 0 6px;
+  padding: 0 10px;
+
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  color: var(--shell-muted);
+}
+
+/* Navigation links */
+
+.fc-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: 100%;
+  min-height: 42px;
+
+  margin: 2px 0;
+  padding: 9px 10px;
+
+  border-radius: 8px;
+  background: transparent;
+  color: var(--navy);
+
+  font-size: 13px;
+  text-align: left;
+}
+
+.fc-nav-link svg {
+  flex-shrink: 0;
+}
+
+.fc-nav-link > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fc-nav-link:hover {
+  background: var(--shell-hover);
+}
+
+/* Active navigation */
+
+.fc-nav-link.is-active {
+  color: #ffffff;
+  background: #7639f5;
+  font-weight: 600;
+
+  box-shadow: 0 3px 9px #5720d029;
+}
+
+.fc-active-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* Sidebar footer */
+
+.fc-sidebar-footer {
+  padding:
+    10px
+    11px
+    max(10px, env(safe-area-inset-bottom));
+
+  border-top: 1px solid var(--shell-border);
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.fc-shell-main {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 32px);
+
+  min-height: calc(
+    100vh - var(--shell-header)
+  );
+}
+
+.fc-shell .fc-shell-content {
+  max-width: 1600px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* ========================================
+   WORKSPACE SEARCH AND TOOLBAR
+======================================== */
+
+.fc-shell .fc-workspace-tools {
+  margin-bottom: 20px;
+}
+
+.fc-shell .fc-workspace-tools .fc-toolbar {
+  margin: 0 0 12px;
+}
+
+.fc-shell .fc-workspace-tools .fc-toolbar:empty {
+  display: none;
+}
+
+.fc-shell .fc-workspace-tools .searchbar {
+  border: 1px solid var(--shell-border);
+  border-radius: 10px;
+
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 14px;
+}
+
+.fc-shell .fc-workspace-tools .searchbar:focus-within {
+  outline: 2px solid #7639f5;
+}
+
+.fc-shell .fc-workspace-tools .fc-crumb {
+  font-size: 13px;
+}
+
+.fc-shell .fc-workspace-tools .btn {
+  min-height: 40px;
+}
+
+/* ========================================
+   PAGE HEADINGS AND DASHBOARD
+======================================== */
+
+.fc-shell .hero {
+  border-radius: 14px;
+  padding: clamp(18px, 2.3vw, 30px);
+}
+
+.fc-shell .hero h1 {
+  font-size: clamp(21px, 2vw, 30px);
+  overflow-wrap: anywhere;
+}
+
+.fc-shell .pagehead {
+  margin: 0 0 16px;
+
+  border: 1px solid var(--shell-border);
+  border-radius: 12px;
+
+  box-shadow: 0 3px 12px #29156a0b;
+}
+
+/* Dashboard panels */
+
+.fc-shell .whitepanel {
+  border: 1px solid var(--shell-border);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #29156a0b;
+
+  min-width: 0;
+}
+
+/* Responsive statistics cards */
+
+.fc-shell .stats {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 170px), 1fr)
+  );
+
+  gap: 12px;
+}
+
+.fc-shell .stats .stat {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fc-shell .stats .stat strong {
+  font-size: clamp(18px, 2vw, 25px);
+}
+
+/* Responsive tables */
+
+.fc-shell .tablewrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.fc-shell .tablewrap table {
+  min-width: 100%;
+}
+
+/* ========================================
+   MOBILE SIDEBAR DRAWER
+======================================== */
+
+.fc-shell .fc-mobile-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  max-width: 100%;
+  max-height: none;
+
+  width: min(320px, 90vw);
+  height: 100vh;
+  height: 100dvh;
+
+  background: var(--white);
+  color: var(--text);
+
+  overflow: hidden;
+
+  box-shadow: 12px 0 40px #1d173144;
+}
+
+.fc-mobile-drawer::backdrop {
+  background: #19142d80;
+}
+
+.fc-drawer-close {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  background: var(--shell-hover);
+  color: var(--navy);
+
+  font-size: 24px;
+}
+
+/* ========================================
+   TABLETS AND MOBILE DEVICES
+======================================== */
+
+@media (max-width: 1023px) {
+  .fc-shell {
+    --shell-header: 60px;
+  }
+
+  .fc-shell-grid {
+    display: block;
+  }
+
+  .fc-desktop-sidebar {
+    display: none;
+  }
+
+  .fc-shell .fc-menu-toggle {
+    display: flex;
+    font-size: 21px;
+  }
+
+  .fc-shell-main {
+    padding:
+      16px
+      16px
+      calc(88px + env(safe-area-inset-bottom));
+  }
+
+  /* Mobile bottom navigation */
+
+  .fc-mobile-nav {
+    position: fixed;
+    z-index: 20;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: stretch;
+
+    padding:
+      5px
+      8px
+      max(5px, env(safe-area-inset-bottom));
+
+    background: var(--white);
+    border-top: 1px solid var(--shell-border);
+
+    box-shadow: 0 -3px 12px #29156a12;
+  }
+
+  .fc-mobile-nav button {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+    padding: 5px;
+
+    border-radius: 8px;
+    text-align: center;
+
+    background: transparent;
+    color: var(--shell-muted);
+
+    font-size: 11px;
+  }
+
+  .fc-mobile-nav button span {
+    overflow-wrap: anywhere;
+  }
+
+  .fc-mobile-nav .is-active {
+    color: var(--navy);
+    background: var(--shell-hover);
+
+    font-weight: 700;
+  }
+
+  .fc-nav-link {
+    min-height: 44px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 600px) {
+  .fc-shell-header {
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .fc-shell-brand {
+    gap: 6px;
+  }
+
+  .fc-shell-brand strong {
+    font-size: 14px;
+
+    white-space: normal;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .fc-shell-logo {
+    display: none;
+  }
+
+  .fc-header-actions {
+    gap: 5px;
+  }
+
+  .fc-header-identity,
+  .fc-header-profile > svg {
+    display: none;
+  }
+
+  .fc-header-profile {
+    padding: 5px;
+  }
+
+  .fc-shell-main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .fc-shell .pagehead {
+    padding: 12px;
+  }
+
+  .fc-shell .stats {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+    gap: 8px;
+  }
+
+  .fc-shell .formgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Extra small mobile */
+
+@media (max-width: 340px) {
+  .fc-shell .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ========================================
+   PRINT AND DOCUMENT EXPORT
+======================================== */
+
+@media print {
+  .fc-shell-header,
+  .fc-desktop-sidebar,
+  .fc-mobile-nav,
+  .fc-mobile-drawer {
+    display: none !important;
+  }
+
+  .fc-shell-grid {
+    display: block;
+  }
+
+  .fc-shell-main {
+    padding: 0;
+    min-height: 0;
+  }
+}
+
+/* ==========================================
+   ALL OVERVIEW METRICS - PURPLE KPI CARDS
+========================================== */
+
+.admin-dashboard .ad-metrics-section {
+  min-width: 0;
+}
+
+.admin-dashboard .ad-metrics-heading {
+  margin-bottom: 12px;
+}
+
+/* ==========================================
+   RESPONSIVE METRICS GRID
+========================================== */
+
+.admin-dashboard .ad-all-metrics-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      min(
+        100%,
+        max(168px, calc((100% - 48px) / 5))
+      ),
+      1fr
+    )
+  );
+
+  gap: 12px;
+
+  align-items: stretch;
+}
+
+/* ==========================================
+   PREMIUM PURPLE GRADIENT CARD
+========================================== */
+
+.admin-dashboard .ad-metric-card {
+  container-type: inline-size;
+
+  min-width: 0;
+  min-height: 134px;
+
+  padding: 14px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #7639f5,
+    #5720d0
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 5px 14px #5720d020;
+}
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.admin-dashboard .ad-metric-card-header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+/* Card title */
+
+.admin-dashboard .ad-metric-label {
+  min-width: 0;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+
+  color: #ffffff;
+}
+
+/* Card icon */
+
+.admin-dashboard .ad-metric-icon {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 32px;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 8px;
+
+  background: #ffffff26;
+
+  color: #ffffff;
+}
+
+/* ==========================================
+   CARD BODY
+========================================== */
+
+.admin-dashboard .ad-metric-card-body {
+  display: grid;
+
+  gap: 5px;
+
+  margin-top: auto;
+
+  min-width: 0;
+}
+
+/* ==========================================
+   CARD AMOUNTS AND NUMBERS
+========================================== */
+
+.admin-dashboard .ad-metric-value {
+  display: block;
+
+  color: #ffffff;
+
+  font-size: 20px;
+
+  font-size: clamp(
+    17px,
+    12cqi,
+    26px
+  );
+
+  line-height: 1.2;
+
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   UNAVAILABLE DATA STATUS
+========================================== */
+
+.admin-dashboard .ad-metric-note {
+  font-size: 11px;
+
+  line-height: 1.4;
+
+  color: #f3ebff;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .admin-dashboard .ad-all-metrics-grid {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+    gap: 8px;
+  }
+
+  .admin-dashboard .ad-metric-card {
+    min-height: 124px;
+
+    padding: 11px;
+  }
+
+  .admin-dashboard .ad-metric-label {
+    font-size: 12px;
+  }
+
+  .admin-dashboard .ad-metric-icon {
+    width: 28px;
+    height: 28px;
+
+    flex-basis: 28px;
+  }
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 340px) {
+  .admin-dashboard .ad-all-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

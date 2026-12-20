@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {networkRoles,profilePayload,permissionList} from '../src/features/network-policy.js';
+test('network profiles whitelist only supported fields',()=>{assert.equal(networkRoles['Super Distributor'],'super-distributor');assert.equal(profilePayload({name:' A ',password:'secret'}).name,'A');assert.equal(Object.hasOwn(profilePayload({password:'secret'}),'password'),false);assert.equal(new Set(permissionList).size,permissionList.length);});
+test('live workspace selects network API rather than fixture commands',()=>{const src=readFileSync(new URL('../src/WorkspaceView.jsx',import.meta.url),'utf8');assert.match(src,/View = mode==='live'\?LiveNetwork:Network/);});

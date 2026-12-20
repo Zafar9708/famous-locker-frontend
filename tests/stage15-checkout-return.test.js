@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {checkoutReturnBody} from '../src/features/checkout-return-evidence.js';
+const a='a'.repeat(24),b='b'.repeat(24),c='c'.repeat(24);const row={status:'reserved',revision:3,payment:{amount:1000,fileId:a,reference:'PAY-1'},acceptance:{fileId:b}};const form={fileId:c,reference:' ret-1 ',confirmed:true};
+test('return attestation uses stored amount and revision',()=>assert.deepEqual(checkoutReturnBody(row,form),{revision:3,returned:true,amount:1000,fileId:c,reference:'RET-1'}));
+test('reject unconfirmed, reused evidence, and finalized checkout',()=>{for(const patch of [{confirmed:false},{fileId:a},{fileId:b},{reference:'pay-1'}])assert.throws(()=>checkoutReturnBody(row,{...form,...patch}));assert.throws(()=>checkoutReturnBody({...row,status:'finalized'},form));});

@@ -1,0 +1,795 @@
+/* ======================================
+   DASHBOARD THEME VARIABLES
+====================================== */
+
+.admin-dashboard {
+  --ad-panel: var(--white);
+  --ad-border: #e6e0f2;
+  --ad-soft: #f3efff;
+  --ad-muted: #716b83;
+  --ad-track: #e9e1f8;
+
+  display: grid;
+  gap: 16px;
+
+  min-width: 0;
+
+  color: var(--text);
+  font-family: inherit;
+}
+
+/* Dark theme */
+
+[data-theme="dark"] .admin-dashboard {
+  --ad-border: #4d4065;
+  --ad-soft: #352750;
+  --ad-muted: #c1b5d9;
+  --ad-track: #46375f;
+}
+
+.admin-dashboard * {
+  box-sizing: border-box;
+}
+
+.admin-dashboard h1,
+.admin-dashboard h2,
+.admin-dashboard p {
+  margin: 0;
+}
+
+.admin-dashboard h2 {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+.admin-dashboard .ad-muted {
+  color: var(--ad-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ======================================
+   DASHBOARD WELCOME PANEL
+====================================== */
+
+.ad-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  padding: clamp(18px, 2vw, 26px);
+
+  border-radius: 14px;
+
+  color: white;
+
+  background: linear-gradient(
+    115deg,
+    #7639f5,
+    #5720d0
+  );
+}
+
+.ad-welcome > div:first-child {
+  min-width: 0;
+}
+
+.ad-welcome h1 {
+  color: white;
+
+  font-size: clamp(23px, 2.4vw, 32px);
+  line-height: 1.2;
+
+  margin: 4px 0 7px;
+}
+
+.ad-welcome p,
+.ad-welcome > div > span {
+  color: #f4edff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ad-image {
+  max-height: 100px;
+  max-width: min(100%, 200px);
+
+  object-fit: contain;
+
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ======================================
+   BUTTONS
+====================================== */
+
+.admin-dashboard .ad-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.admin-dashboard .ad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  width: auto;
+  min-height: 40px;
+
+  padding: 9px 14px;
+
+  border: 1px solid #7639f5;
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  white-space: normal;
+
+  background: #7639f5;
+  color: #ffffff;
+
+  cursor: pointer;
+
+  box-shadow: none;
+}
+
+.admin-dashboard .ad-btn:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.admin-dashboard .ad-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-dashboard .ad-outline {
+  background: var(--ad-panel);
+  border-color: var(--ad-border);
+  color: var(--navy);
+}
+
+.admin-dashboard .ad-white {
+  background: white;
+  border-color: white;
+  color: #5720d0;
+}
+
+.admin-dashboard .ad-ghost {
+  color: white;
+  background: #ffffff18;
+  border-color: #ffffff65;
+}
+
+/* ======================================
+   WHITE PREMIUM PANELS
+====================================== */
+
+.ad-panel,
+.ad-kpi {
+  min-width: 0;
+  padding: 17px;
+
+  border: 1px solid var(--ad-border);
+  border-radius: 12px;
+
+  background: var(--ad-panel);
+
+  box-shadow: 0 3px 14px #29156a08;
+}
+
+/* ======================================
+   FILTER BAR
+====================================== */
+
+.ad-filters {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr))
+    auto;
+
+  gap: 12px;
+
+  align-items: end;
+}
+
+.ad-filters label,
+.ad-report-controls label {
+  display: grid;
+  gap: 6px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--navy);
+
+  min-width: 0;
+}
+
+.admin-dashboard input,
+.admin-dashboard select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+
+  padding: 8px 10px;
+
+  border: 1px solid var(--ad-border);
+  border-radius: 8px;
+
+  background: var(--ad-panel);
+  color: var(--text);
+
+  font: inherit;
+  font-size: 13px;
+}
+
+.admin-dashboard
+  :is(button, input, select):focus-visible {
+  outline: 2px solid #7639f5;
+  outline-offset: 2px;
+}
+
+.admin-dashboard .ad-filter-note {
+  margin-top: 10px;
+}
+
+.admin-dashboard .ad-error {
+  color: #b42318;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+[data-theme="dark"] .admin-dashboard .ad-error {
+  color: #ffaca7;
+}
+
+/* ======================================
+   KPI STATISTICS CARDS
+====================================== */
+
+.ad-kpi-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  );
+
+  gap: 12px;
+}
+
+.ad-kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--ad-muted);
+  font-size: 13px;
+
+  margin-bottom: 14px;
+}
+
+.ad-icon {
+  flex: 0 0 38px;
+
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+
+  background: var(--ad-soft);
+  color: var(--navy);
+}
+
+.ad-number {
+  display: block;
+
+  color: var(--navy);
+
+  font-size: clamp(19px, 2vw, 26px);
+
+  line-height: 1.25;
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.ad-kpi small {
+  display: block;
+  margin-top: 6px;
+}
+
+/* ======================================
+   CHARTS GRID
+====================================== */
+
+.ad-chart-grid,
+.ad-detail-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+
+  gap: 14px;
+}
+
+.ad-chart-grid h2,
+.ad-detail-grid h2 {
+  margin-bottom: 7px;
+}
+
+/* ======================================
+   BAR CHART
+====================================== */
+
+.ad-bars {
+  display: grid;
+  gap: 20px;
+
+  padding: 24px 0 20px;
+}
+
+.ad-bar-row > div:first-child {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-bottom: 8px;
+
+  font-size: 13px;
+}
+
+.ad-track {
+  height: 22px;
+
+  border-radius: 6px;
+
+  background: var(--ad-track);
+
+  overflow: hidden;
+}
+
+.ad-fill {
+  height: 100%;
+  border-radius: 6px;
+}
+
+/* ======================================
+   DONUT CHART
+====================================== */
+
+.ad-donut-layout {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+  flex-wrap: wrap;
+
+  margin: 16px 0 2px;
+}
+
+.ad-donut {
+  width: 146px;
+
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: var(--ad-track);
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+}
+
+.ad-donut-center {
+  width: 69%;
+  height: 69%;
+
+  border-radius: 50%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  color: var(--navy);
+
+  background: var(--ad-panel);
+}
+
+.ad-donut-center strong {
+  font-size: 22px;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.ad-donut-center small {
+  color: var(--ad-muted);
+  font-size: 11px;
+}
+
+/* Chart legend */
+
+.ad-legend {
+  display: grid;
+
+  flex: 1;
+  min-width: 130px;
+
+  gap: 9px;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+.ad-legend li {
+  display: grid;
+
+  grid-template-columns:
+    10px
+    1fr
+    auto;
+
+  align-items: center;
+  gap: 7px;
+
+  font-size: 13px;
+}
+
+.ad-dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+}
+
+/* ======================================
+   BUSINESS METRICS
+====================================== */
+
+.ad-metric-list {
+  margin: 12px 0 0;
+}
+
+.ad-metric-list > div {
+  display: flex;
+
+  align-items: start;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  border-top: 1px solid var(--ad-border);
+
+  padding: 10px 0;
+}
+
+.ad-metric-list dt {
+  font-size: 13px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.ad-metric-list dt small {
+  display: block;
+
+  color: var(--ad-muted);
+
+  font-size: 11px;
+
+  margin-top: 2px;
+}
+
+.ad-metric-list dd {
+  font-size: 14px;
+  font-weight: 700;
+
+  margin: 0;
+
+  color: var(--navy);
+
+  max-width: 58%;
+
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+/* ======================================
+   FINANCIAL REPORT
+====================================== */
+
+.ad-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+.ad-report-controls {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 2fr)
+    minmax(0, 1fr);
+
+  gap: 12px;
+
+  margin-bottom: 15px;
+}
+
+/* ======================================
+   RESPONSIVE TABLE
+====================================== */
+
+.ad-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+
+  border: 1px solid var(--ad-border);
+  border-radius: 9px;
+}
+
+.admin-dashboard .ad-table {
+  width: 100%;
+  min-width: 400px;
+
+  border-collapse: collapse;
+  text-align: left;
+
+  box-shadow: none;
+}
+
+.admin-dashboard .ad-table :is(th, td) {
+  white-space: normal;
+
+  font-size: 13px;
+
+  padding: 12px;
+
+  border-bottom: 1px solid var(--ad-border);
+
+  background: var(--ad-panel);
+  color: var(--text);
+}
+
+.admin-dashboard .ad-table th {
+  background: var(--ad-soft);
+  color: var(--navy);
+
+  font-weight: 700;
+}
+
+.ad-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-dashboard .ad-sort {
+  border: 0;
+  padding: 0;
+
+  color: inherit;
+  font: inherit;
+
+  background: transparent;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ======================================
+   PAGINATION
+====================================== */
+
+.ad-pagination {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 14px;
+}
+
+.ad-pagination small {
+  color: var(--ad-muted);
+  font-size: 12px;
+}
+
+/* ======================================
+   QUICK ACTIONS
+====================================== */
+
+.ad-quick-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  );
+
+  gap: 10px;
+
+  margin-top: 12px;
+}
+
+.ad-quick {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 54px;
+
+  padding: 8px;
+
+  border: 1px solid var(--ad-border);
+  border-radius: 9px;
+
+  color: var(--navy);
+  background: var(--ad-panel);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: left;
+}
+
+.ad-quick > span:nth-child(2) {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.ad-quick > svg {
+  flex-shrink: 0;
+}
+
+.ad-quick:hover {
+  background: var(--ad-soft);
+}
+
+/* ======================================
+   LAPTOP SCREEN
+====================================== */
+
+@media (max-width: 1280px) {
+  .ad-filters {
+    grid-template-columns: repeat(
+      3,
+      minmax(0, 1fr)
+    );
+  }
+
+  .ad-filters .ad-actions {
+    grid-column: 1 / -1;
+  }
+
+  .ad-quick-grid {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+  }
+}
+
+/* ======================================
+   TABLET SCREEN
+====================================== */
+
+@media (max-width: 1100px) {
+  .ad-kpi-grid {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-dashboard {
+    gap: 12px;
+  }
+
+  .ad-chart-grid,
+  .ad-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ad-filters,
+  .ad-report-controls {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+  }
+
+  .ad-filters label:first-child,
+  .ad-report-controls label:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .ad-panel,
+  .ad-kpi {
+    padding: 12px;
+  }
+
+  .admin-dashboard .ad-btn {
+    min-height: 44px;
+  }
+}
+
+/* ======================================
+   MOBILE SCREEN
+====================================== */
+
+@media (max-width: 440px) {
+  .ad-report-controls,
+  .ad-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ad-kpi-top {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+
+    margin-bottom: 8px;
+  }
+
+  .ad-welcome .ad-actions {
+    width: 100%;
+  }
+
+  .ad-welcome .ad-actions button {
+    flex: 1;
+  }
+}
+
+/* Extra small mobile */
+
+@media (max-width: 340px) {
+  .ad-kpi-grid,
+  .ad-quick-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

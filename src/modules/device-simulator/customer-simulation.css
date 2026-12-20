@@ -1,0 +1,10 @@
+.fc-customer-simulation { margin:12px 0; padding:12px 14px; border:1px solid #ffffff61;
+  background:#ffffff20; border-radius:12px; color:#fff; min-width:0; }
+.fc-customer-simulation-summary { display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:8px; font-size:.85rem; }
+.fc-customer-simulation-summary span { padding:5px 9px; border-radius:99px; font-weight:700; }
+.fc-sim-locked { background:#fee2e2; color:#8b1515; }
+.fc-sim-unlocked { background:#dcfce7; color:#14532d; }
+.fc-customer-simulation details { margin-top:8px; font-size:.8rem; }
+.fc-customer-simulation summary { cursor:pointer; }
+.fc-customer-simulation ul { max-height:140px; overflow:auto; padding-left:18px; }

@@ -1,0 +1,8 @@
+Category creation and 390px width passed
+Custom category selectable in product form
+Catalogue edit, archive and restore passed
+Browser XLSX download and workbook parse passed
+Accounting fails closed without verified ledger
+Receipt and Hindi agreement preview passed
+Hindi preference, navigation and translated page heading passed
+No uncaught browser errors

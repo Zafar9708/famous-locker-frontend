@@ -1,0 +1,15 @@
+{
+  "changed": [
+    "Famous-Communication-Frontend/src/features/LiveEmi.jsx"
+  ],
+  "added": [
+    "Famous-Communication-Frontend/tests/stage15-basket-return-ui.test.js",
+    "Famous-Communication-Frontend/src/features/basket-return-payload.js",
+    "Famous-Communication-Frontend/docs/stage15-return-integration-evidence/README.md",
+    "Famous-Communication-Frontend/docs/stage15-return-integration-evidence/frontend.exit",
+    "Famous-Communication-Frontend/docs/stage15-return-integration-evidence/frontend.log",
+    "Famous-Communication-Frontend/docs/stage15-return-integration-evidence/build.log",
+    "Famous-Communication-Frontend/docs/stage15-return-integration-evidence/build.exit"
+  ],
+  "missing": []
+}

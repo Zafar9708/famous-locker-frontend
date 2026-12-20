@@ -1,0 +1,78 @@
+import LiveEmi from './features/LiveEmi.jsx';
+import LiveCatalogue from './features/LiveCatalogue.jsx';
+import CustomerMobileVerification from './features/CustomerMobileVerification.jsx';
+import {LanguageContext} from './features/i18n.jsx';
+import {CompletionTools} from './features/CompletionTools.jsx';
+import Analytics from './features/Analytics.jsx';
+import {Cashbook,AuditPage} from './features/BusinessTools.jsx';
+import {SaleWizard,LoanInstallments,LoanCollections} from './features/LoanViews.jsx';
+import { ErrorBoundary, Forbidden } from './features/WorkspaceTools.jsx';
+import React from 'react';
+import Dashboard from './pages/Dashboard.jsx';
+import { Workspace } from './layouts/Workspace.jsx';
+import { Customers, CustomerForm, Details } from './pages/Customers.jsx';
+import { Products, ProductDetails, ProductForm, Inventory } from './pages/Products.jsx';
+import LiveNetwork,{NetworkSecurity,OwnKycDocuments} from './features/LiveNetwork.jsx';
+import { Network } from './pages/Network.jsx';
+import { Codes, History, Wallet } from './pages/Finance.jsx';
+import { Support, Notifications, Reports, Profile, CustomerPortal, ProviderPage } from './pages/Account.jsx';
+import { Button, Empty } from './components/UI.jsx';
+import {canPage,nav,aliases} from './services/workspace.js';
+function readRoute(){const [p,id]=location.hash.slice(1).replace(/^\//,'').split('/');return {page:p||'home',selected:id||null}}
+export default function WorkspaceView({actor,s,data,execute,logout,mode='local',busy=false,router,adminApi,networkApi,catalogApi,portalApi,emiApi,refreshWorkspace}){
+const [localRoute,setRoute]=React.useState(readRoute),[message,setMessage]=React.useState('');const route=router?.route||localRoute;
+React.useEffect(()=>{if(router)return;const f=()=>setRoute(readRoute());window.addEventListener('hashchange',f);return()=>window.removeEventListener('hashchange',f)},[!!router]);
+const go=(page,selected=null)=>{if(!canPage(actor,page)){setMessage('This page is not available for your role.');return}if(router)router.go(page,selected);else{setRoute({page,selected});location.hash=page+(selected?'/'+selected:'');}window.scrollTo(0,0)};
+const pending=React.useRef(false);const run=async (name,payload,done)=>{if(pending.current)return false;pending.current=true;try{await execute(name,payload);done?.();return true}catch(e){setMessage(e.message||'Request failed');return false}finally{pending.current=false}};React.useEffect(()=>{const f=e=>{if(e.key==='Escape')setMessage('')};window.addEventListener('keydown',f);return()=>window.removeEventListener('keydown',f)},[]);
+ const known=Object.values(nav).flat().includes(route.page)||Object.hasOwn(aliases,route.page); const page=canPage(actor,route.page)?route.page:known?'forbidden':'notFound', selected=route.selected, ctx={actor,s,data,page,selected,go,run,notice:setMessage,logout,mode,busy,adminApi,networkApi,catalogApi,portalApi,emiApi,refreshWorkspace}; let View = Dashboard, props = { ctx }; if(page === 'forbidden' || page === 'notFound') View = Forbidden; else if (['customers', 'devices', 'locked', 'pending', 'active', 'removed'].includes(page))
+    View = Customers;
+else if (page === 'details')
+    View = Details;
+else if (page === 'add' || page === 'customerEdit') {
+    View = CustomerForm;
+    props.editing = page === 'customerEdit';
+}
+else if (page === 'products' || page === 'tvproducts') {
+    View = Products;
+    if (page === 'tvproducts')
+        props.ctx = { ...ctx, selected: 'TV' };
+}
+else if (page === 'product')
+    View = ProductDetails;
+else if (page === 'productAdd' || page === 'productEdit') {
+    View = ProductForm;
+    props.editing = page === 'productEdit';
+}
+else if (page === 'inventory')
+    View = Inventory;
+else if (['network', 'staff', 'superdistributors', 'distributors', 'retailers'].includes(page)) {
+    View = mode==='live'?LiveNetwork:Network;
+    props.staff = page === 'staff';
+    props.forcedRole = { superdistributors: 'Super Distributor', distributors: 'Distributor', retailers: 'Retailer' }[page];
+}
+else if (page === 'sales')
+    View = mode==='live'?LiveEmi:SaleWizard;
+else if (page === 'installments' || page === 'loan')
+    View = mode==='live'?LiveEmi:LoanInstallments;
+else if (page === 'collections' || page === 'payment')
+    View = mode==='live'?LiveEmi:LoanCollections;
+else if (page === 'codes')
+    View = Codes;
+else if (page === 'history')
+    View = History;
+else if (page === 'wallet')
+    View = Wallet;
+else if (page === 'support' || page === 'feedback')
+    View = Support;
+else if (page === 'notifications')
+    View = Notifications;
+else if(page==='cashbook')View=Cashbook;
+else if(page==='audit')View=AuditPage;
+else if (page === 'reports')
+    View = Analytics;
+else if (page === 'profile')
+    View = Profile;
+else if (['myproducts', 'payments', 'receipts', 'agreement'].includes(page))
+    View = CustomerPortal;
+else if (['qr', 'runningqr', 'bulklock', 'bulkunlock', 'release', 'iphone', 'lockmessage', 'mandate', 'video', 'credit', 'advertisement'].includes(page))
+    View = ProviderPage; return <LanguageContext.Provider value={data.settings?.[actor.id]?.language||'English'}><Workspace ctx={ctx}>{busy&&<div className="fc-busy" role="status">Saving changes…</div>}<ErrorBoundary key={`${actor.id}:${page}:${selected || ''}`}>{mode==='live'&&['support','feedback','myproducts'].includes(page)&&(s.support?.phone||s.support?.email||s.support?.hours)&&<section className="whitepanel"><h3>Business support</h3>{s.support.phone&&<p>Phone: {s.support.phone}</p>}{s.support.email&&<p>Email: {s.support.email}</p>}{s.support.hours&&<p>Service hours: {s.support.hours}</p>}</section>}<View {...props}/>{mode==='live'&&page==='profile'&&actor.role==='Customer'&&portalApi&&<CustomerMobileVerification api={portalApi} mobile={actor.mobile}/>}{mode==='live'&&page==='profile'&&actor.role!=='Customer'&&<><NetworkSecurity api={networkApi}/>{actor.role!=='Admin'&&<OwnKycDocuments api={networkApi} actorId={actor.id}/>}</>}{mode==='live'&&catalogApi&&['Admin','Super Distributor','Distributor','Retailer','Staff'].includes(actor.role)&&['customers','details','products','inventory','product'].includes(page)&&<LiveCatalogue ctx={ctx}/>}{!(mode==='live'&&['sales','installments','loan','collections','payment'].includes(page))&&<CompletionTools ctx={ctx}/>}</ErrorBoundary>{message && <div className="overlay" onClick={() => setMessage('')}><section className="dialog" role="dialog" aria-modal="true" aria-label="Famous Communication notification" onClick={e => e.stopPropagation()}><h3>Famous Communication</h3><p>{message}</p><Button onClick={() => setMessage('')}>Close</Button></section></div>}</Workspace></LanguageContext.Provider>; }

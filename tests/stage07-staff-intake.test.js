@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+test('staff collection UI uses isolated intake endpoints and no approval control',()=>{const s=readFileSync(new URL('../src/features/StaffCollections.jsx',import.meta.url),'utf8');assert.match(s,/staff-collections/);assert.match(s,/requestKey/);assert.doesNotMatch(s,/\/review|\/finalize|\/payments/);});

@@ -1,0 +1,3 @@
+export const networkRoles={'Admin':'admin','Super Distributor':'super-distributor','Distributor':'distributor','Retailer':'retailer','Staff':'staff'};
+export const permissionList=['customers:read','customers:write','sales:read','sales:write','collections:read','collections:write','inventory:read','inventory:write','reports:read','support:read','support:write','profile:read','fes:read','wallet:read','wallet:request','devices:read','devices:write'];
+export function profilePayload(v){return Object.fromEntries(['name','businessName','alternateMobile','email','address','city','state','pin','gstin'].map(k=>[k,String(v[k]??'').trim()]));}
